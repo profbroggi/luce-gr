@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luce per GR IV</title>
+<meta name="claude:search" content="Web app per iPhone che calcola la luce del momento (posizione del sole, ora d'oro, ora blu, luna) per un luogo e un'ora, e suggerisce parametri di scatto per la fotocamera compatta Ricoh GR IV e impostazioni GRKit (film look, grana, glow, formato). Si sceglie luogo, meteo, tipo di scena e supporto; propone ricette con diaframma, tempo, ISO, messa a fuoco, Image Control e consigli creativi. Simile a un esposimetro o a un pianificatore fotografico.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Luce GR">
+<meta name="theme-color" content="#0b1433">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#121d47;--line:#26326b;--ink:#eef1ff;--mut:#a9b2e0;--blue:#3b4fd8;--teal:#4fc1c6;--sun:#f7e463;--red:#e8452c;--night:#060b22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--night),var(--bg));padding:22px 0 26px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top h1{font-size:20px;font-weight:600;color:var(--mut)}
+.place{color:var(--mut);font-size:14px}
+.phase{font-size:clamp(40px,9vw,64px);font-weight:800;margin:14px 0 6px}
+.until{color:var(--mut);font-size:17px;min-height:1.5em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.stat{background:var(--bg2);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:800 26px/1.1 "Red Hat Display",sans-serif}
+.stat span{color:var(--mut);font-size:13px}
+.bar{position:relative;height:46px;border-radius:12px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.mark{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px var(--bg)}
+.ticks{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink);margin:10px 0 6px}
+.ticks span b{color:var(--mut);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><h1>Luce per GR IV</h1><span class="place" id="placeLbl"></span></div>
+    <h2 class="phase" id="phase">Calcolo…</h2>
+    <div class="until" id="until"></div>
+    <div class="stats">
+      <div class="stat"><b id="sEv">–</b><span>EV stimato</span></div>
+      <div class="stat"><b id="sSun">–</b><span id="sSunL">sole</span></div>
+      <div class="stat"><b id="sMoon">–</b><span id="sMoonL">luna</span></div>
+    </div>
+    <div class="bar" id="bar" aria-label="Fasi della luce nella giornata"></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="legend">
+      <span><i style="background:#060b22;border:1px solid #26326b"></i>notte</span>
+      <span><i style="background:#3b4fd8"></i>ora blu e crepuscolo</span>
+      <span><i style="background:#f7a843"></i>ora d’oro</span>
+      <span><i style="background:#4fc1c6"></i>giorno</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.ctrl{padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 22px}
+.field label,.field legend{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--mut)}
+fieldset{border:0;margin:0;padding:0}
+select,input[type=datetime-local],input[type=number]{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;margin:0;color:var(--ink);font-size:15px}
+.chips input:checked+label{background:var(--sun);color:#0b1433;border-color:var(--sun);font-weight:700}
+.chips input:focus-visible+label{outline:3px solid var(--sun);outline-offset:2px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer;font-weight:700}
+#coords{display:none}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+</style>
+<section class="ctrl">
+  <div class="wrap grid">
+    <div class="field">
+      <label for="luogo">Luogo</label>
+      <select id="luogo"></select>
+      <div class="row" id="coords" style="margin-top:8px">
+        <input id="lat" type="number" step="0.0001" inputmode="decimal" placeholder="Latitudine" aria-label="Latitudine">
+        <input id="lon" type="number" step="0.0001" inputmode="decimal" placeholder="Longitudine" aria-label="Longitudine">
+      </div>
+      <div class="note" id="geoStatus">Le coordinate di un posto le trovi in Mappe: tieni premuto sul punto.</div>
+    </div>
+    <div class="field">
+      <label for="quando">Data e ora</label>
+      <div class="row"><input id="quando" type="datetime-local"><button class="btn" id="adesso" type="button" style="flex:0 0 auto">Adesso</button></div>
+      <label for="temp" style="margin-top:12px">Temperatura (facoltativa)</label>
+      <input id="temp" type="number" inputmode="decimal" placeholder="°C">
+    </div>
+    <fieldset class="field"><legend>Meteo</legend><div class="chips" id="meteo"></div>
+      <div class="note" id="wxStatus"></div><button class="btn" id="wxReset" type="button" style="display:none;margin-top:8px">Usa il meteo previsto</button></fieldset>
+    <fieldset class="field"><legend>Cosa fotografi</legend><div class="chips" id="scena"></div>
+      <legend style="margin-top:14px">Supporto</legend><div class="chips" id="supporto"></div></fieldset>
+  </div>
+</section>
+
+<style>
+.recs{padding:28px 0 10px}
+.recs h2{font-size:clamp(28px,6vw,40px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--bg2);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--c,var(--teal))}
+.card h3{font-size:24px;font-weight:800;display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.badge{font:700 13px "Red Hat Text",sans-serif;background:var(--sun);color:#0b1433;border-radius:20px;padding:3px 10px}
+.idea{margin:0;color:var(--ink)}
+.params{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.params dt{color:var(--mut)}
+.params dd{margin:0;font-weight:700}
+.params .key{font-size:18px;color:var(--sun)}
+.gk{background:var(--bg);border-radius:12px;padding:10px 12px}
+.gk h4{margin:0 0 6px;font:700 13px "Red Hat Text",sans-serif;color:var(--teal)}
+.card ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.card .btn{align-self:flex-start;margin-top:auto}
+</style>
+<main class="recs">
+  <div class="wrap">
+    <h2 id="recTitle">Ricette per questa luce</h2>
+    <p class="sub" id="recSub"></p>
+    <div class="cards" id="cards"></div>
+  </div>
+</main>
+
+<style>
+.tips{padding:22px 0 40px}
+.tips h2{font-size:28px;font-weight:800;margin-bottom:12px}
+.tips ol{margin:0;padding-left:22px;max-width:70ch}
+.tips li{margin-bottom:8px}
+.foot{color:var(--mut);font-size:13px;max-width:70ch;margin-top:22px}
+</style>
+
+<style>
+.plan,.calc{padding:30px 0;border-top:1px solid var(--line)}
+.plan h2,.calc h2{font-size:clamp(28px,6vw,40px);font-weight:800;margin-bottom:6px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+#map{height:380px;border-radius:16px;background:var(--bg2);z-index:0}
+.leaflet-container{font:13px "Red Hat Text",sans-serif}
+.panel{background:var(--bg2);border-radius:16px;padding:16px}
+.dirs{list-style:none;margin:10px 0 0;padding:0;font-size:15px}
+.dirs li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
+.dirs i{flex:none;width:14px;height:4px;border-radius:2px;align-self:center}
+.dirs span{flex:1}.dirs b{font-weight:700;white-space:nowrap}
+#compass{display:block;width:100%;max-width:300px;margin:0 auto}
+.al{margin-top:12px}
+.al table{width:100%;border-collapse:collapse;font-size:14px}
+.al th,.al td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.al th{color:var(--mut);font-weight:500}
+</style>
+<section class="plan">
+  <div class="wrap">
+    <h2>Mappa e allineamenti</h2>
+    <p class="sub">Tocca la mappa su un soggetto (una cappella, un campanile, la città): l’app calcola la direzione e cerca quando sole o luna, bassi sull’orizzonte, si allineano con lui nei prossimi 60 giorni.</p>
+    <div class="pgrid">
+      <div>
+        <div id="map" aria-label="Mappa del punto di ripresa"></div>
+        <div class="note" id="mapNote"></div>
+        <fieldset class="field" style="margin-top:10px"><legend>Il tocco sulla mappa imposta</legend><div class="chips" id="tapmode"></div></fieldset>
+      </div>
+      <div class="panel">
+        <svg id="compass" viewBox="0 0 300 300" role="img" aria-label="Bussola con le direzioni di sole e luna"></svg>
+        <ul class="dirs" id="dirs"></ul>
+      </div>
+    </div>
+    <div class="panel al" id="align"><p class="note" style="margin:0">Tocca la mappa per scegliere un soggetto.</p></div>
+  </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.calc .panel h3{font-size:20px;font-weight:800;margin-bottom:10px}
+.out{font:800 26px/1.15 "Red Hat Display",sans-serif;color:var(--sun);margin:10px 0 4px}
+.calc table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.calc td,.calc th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
+.calc th{color:var(--mut);font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+</style>
+<section class="calc">
+  <div class="wrap">
+    <h2>Calcolatori GR IV</h2>
+    <p class="sub">Tarati sull’obiettivo da 18,3 mm (28 mm equivalenti) e sul sensore APS-C da 25,7 MP, con cerchio di confusione 0,02 mm.</p>
+    <div class="cgrid">
+      <div class="panel">
+        <h3>Profondità di campo</h3>
+        <div class="two">
+          <div class="field"><label for="cN">Diaframma</label><select id="cN"></select></div>
+          <div class="field"><label for="cS">Fuoco a (m)</label><input id="cS" type="number" inputmode="decimal" step="0.1" min="0.1" value="2.5"></div>
+        </div>
+        <div class="out" id="dofOut"></div>
+        <div class="note" id="hypOut"></div>
+        <table id="snapTab"></table>
+      </div>
+      <div class="panel">
+        <h3>Stelle puntiformi</h3>
+        <div class="field"><label for="sN">Diaframma</label><select id="sN"></select></div>
+        <div class="out" id="npfOut"></div>
+        <div class="note" id="npfNote"></div>
+      </div>
+      <div class="panel">
+        <h3>Tempi lunghi con ND</h3>
+        <div class="two">
+          <div class="field"><label for="ndT">Tempo senza filtro</label><select id="ndT"></select></div>
+          <div class="field"><label for="ndS">Filtro (stop)</label><select id="ndS"></select></div>
+        </div>
+        <div class="out" id="ndOut"></div>
+        <div class="note">Misura l’esposizione senza filtro, poi allunga il tempo. Il filtro ND interno della GR IV si attiva da A2 › ND Filter; per tempi molto lunghi serve un filtro esterno con adattatore.</div>
+      </div>
+      <div class="panel">
+        <h3>Interval Composite e scie</h3>
+        <div class="two">
+          <div class="field"><label for="icM">Durata (minuti)</label><input id="icM" type="number" inputmode="numeric" min="1" value="20"></div>
+          <div class="field"><label for="icE">Esposizione (s)</label><input id="icE" type="number" inputmode="decimal" min="0.5" step="0.5" value="8"></div>
+        </div>
+        <div class="out" id="icOut"></div>
+        <div class="note">Il cielo ruota di 15° all’ora attorno alla stella polare (a nord). Con l’obiettivo da 28 mm, per archi ben visibili servono almeno 30–60 minuti; per le scie delle auto bastano 10–20 minuti.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tips">
+  <div class="wrap">
+    <h2>Consigli per il momento</h2>
+    <ol id="tips"></ol>
+    <p class="foot">Le esposizioni sono stime di partenza calcolate dalla posizione del sole e dal tipo di luce: controlla sempre l’istogramma dopo il primo scatto. Le voci di menu sono quelle della GR IV (A1…A6, D1, E3) e di GRKit 1.8; il film look GRKit agisce solo sul JPEG. Data e ora vengono dall’iPhone. Su un sito web normale (https) l’app usa il GPS e le previsioni orarie di Open-Meteo.com; dove non sono disponibili, luogo e meteo si scelgono a mano.</p>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* Luce per GR IV — motore di calcolo.
+   Posizione di sole e luna (formule di SunCalc, V. Agafonkin, BSD),
+   fase della luce, stima dell'esposizione (EV100) e ricette di parametri
+   per la Ricoh GR IV. Usato dalla web app; la stessa logica è portata in Swift. */
+(function (root) {
+  'use strict';
+  const PI = Math.PI, sin = Math.sin, cos = Math.cos, tan = Math.tan,
+    asin = Math.asin, atan = Math.atan2, acos = Math.acos, rad = PI / 180;
+  const dayMs = 864e5, J1970 = 2440588, J2000 = 2451545, e = rad * 23.4397;
+
+  const toJulian = d => d.valueOf() / dayMs - 0.5 + J1970;
+  const fromJulian = j => new Date((j + 0.5 - J1970) * dayMs);
+  const toDays = d => toJulian(d) - J2000;
+  const rightAscension = (l, b) => atan(sin(l) * cos(e) - tan(b) * sin(e), cos(l));
+  const declination = (l, b) => asin(sin(b) * cos(e) + cos(b) * sin(e) * sin(l));
+  const azimuth = (H, phi, dec) => atan(sin(H), cos(H) * sin(phi) - tan(dec) * cos(phi));
+  const altitude = (H, phi, dec) => asin(sin(phi) * sin(dec) + cos(phi) * cos(dec) * cos(H));
+  const siderealTime = (d, lw) => rad * (280.16 + 360.9856235 * d) - lw;
+  const solarMeanAnomaly = d => rad * (357.5291 + 0.98560028 * d);
+  const eclipticLongitude = M => M + rad * (1.9148 * sin(M) + 0.02 * sin(2 * M) + 0.0003 * sin(3 * M)) + rad * 102.9372 + PI;
+  function sunCoords(d) {
+    const L = eclipticLongitude(solarMeanAnomaly(d));
+    return { dec: declination(L, 0), ra: rightAscension(L, 0) };
+  }
+  function sunPosition(date, lat, lng) {
+    const lw = rad * -lng, phi = rad * lat, d = toDays(date), c = sunCoords(d),
+      H = siderealTime(d, lw) - c.ra;
+    return { alt: altitude(H, phi, c.dec) / rad, az: (azimuth(H, phi, c.dec) / rad + 180 + 360) % 360 };
+  }
+  const J0 = 0.0009;
+  const julianCycle = (d, lw) => Math.round(d - J0 - lw / (2 * PI));
+  const approxTransit = (Ht, lw, n) => J0 + (Ht + lw) / (2 * PI) + n;
+  const solarTransitJ = (ds, M, L) => J2000 + ds + 0.0053 * sin(M) - 0.0069 * sin(2 * L);
+  const hourAngle = (h, phi, d) => acos((sin(h) - sin(phi) * sin(d)) / (cos(phi) * cos(d)));
+  // Orari del giorno (data locale) in cui il sole passa per l'altezza h (gradi).
+  function sunTimes(date, lat, lng, angles) {
+    const noonLocal = new Date(date); noonLocal.setHours(12, 0, 0, 0);
+    const lw = rad * -lng, phi = rad * lat, d = toDays(noonLocal), n = julianCycle(d, lw),
+      ds = approxTransit(0, lw, n), M = solarMeanAnomaly(ds), L = eclipticLongitude(M),
+      dec = declination(L, 0), Jnoon = solarTransitJ(ds, M, L);
+    const out = { noon: fromJulian(Jnoon) };
+    for (const h of angles) {
+      const w = hourAngle(h * rad, phi, dec);
+      if (isNaN(w)) { out[h] = null; continue; }
+      const Jset = solarTransitJ(approxTransit(w, lw, n), M, L);
+      out[h] = { rise: fromJulian(Jnoon - (Jset - Jnoon)), set: fromJulian(Jset) };
+    }
+    return out;
+  }
+  function moonCoords(d) {
+    const L = rad * (218.316 + 13.176396 * d), M = rad * (134.963 + 13.064993 * d),
+      F = rad * (93.272 + 13.22935 * d), l = L + rad * 6.289 * sin(M), b = rad * 5.128 * sin(F);
+    return { ra: rightAscension(l, b), dec: declination(l, b), dist: 385001 - 20905 * cos(M) };
+  }
+  function moonInfo(date, lat, lng) {
+    const d = toDays(date), s = sunCoords(d), m = moonCoords(d), sdist = 149598000,
+      phi = acos(sin(s.dec) * sin(m.dec) + cos(s.dec) * cos(m.dec) * cos(s.ra - m.ra)),
+      inc = atan(sdist * sin(phi), m.dist - sdist * cos(phi)),
+      angle = atan(cos(s.dec) * sin(s.ra - m.ra), sin(s.dec) * cos(m.dec) - cos(s.dec) * sin(m.dec) * cos(s.ra - m.ra));
+    const fraction = (1 + cos(inc)) / 2, phase = 0.5 + 0.5 * inc * (angle < 0 ? -1 : 1) / PI;
+    const lw = rad * -lng, p = rad * lat, H = siderealTime(d, lw) - m.ra;
+    const alt = altitude(H, p, m.dec) / rad, az = (azimuth(H, p, m.dec) / rad + 180 + 360) % 360;
+    const names = ['Luna nuova', 'Falce crescente', 'Primo quarto', 'Gibbosa crescente', 'Luna piena', 'Gibbosa calante', 'Ultimo quarto', 'Falce calante'];
+    return { fraction, phase, alt, az, up: alt > 0, name: names[Math.round(phase * 8) % 8] };
+  }
+
+  /* ---------- utilità di formattazione ---------- */
+  const DIRS = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest'];
+  const dirName = az => DIRS[Math.round(az / 45) % 8];
+  const hhmm = d => d ? d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : '—';
+  const SHUTTERS = [1/4000,1/3200,1/2500,1/2000,1/1600,1/1250,1/1000,1/800,1/640,1/500,1/400,1/320,1/250,1/200,1/160,1/125,1/100,1/80,1/60,1/50,1/40,1/30,1/25,1/20,1/15,1/13,1/10,1/8,1/6,1/5,1/4,0.3,0.4,0.5,0.6,0.8,1,1.3,1.6,2,2.5,3.2,4,5,6,8,10,13,15,20,25,30];
+  const ISOS = [100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12800,16000,20000,25600,32000,40000,51200,64000,80000,102400,128000,160000,204800];
+  const APERTURES = [2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16];
+  const nearest = (list, v) => list.reduce((a, b) => Math.abs(Math.log2(b / v)) < Math.abs(Math.log2(a / v)) ? b : a);
+  function fmtT(t) {
+    if (t > 30) { const m = Math.floor(t / 60), s = Math.round(t % 60); return m ? `${m}′ ${s}″ (Bulb/Time)` : `${Math.round(t)}″ (Bulb/Time)`; }
+    const r = nearest(SHUTTERS, t);
+    return r < 0.3 ? `1/${Math.round(1 / r)}` : `${String(r).replace('.', ',')}″`;
+  }
+  const fmtN = n => 'f/' + String(nearest(APERTURES, n)).replace('.', ',');
+  const fmtEV = x => {
+    if (Math.abs(x) < 0.15) return '0';
+    const a = Math.abs(x), i = Math.floor(a + 1e-6), f = a - i;
+    const fr = f < 0.15 ? '' : f < 0.5 ? ',3' : ',7';
+    return (x < 0 ? '−' : '+') + i + fr;
+  };
+  const log2 = Math.log2;
+  // ISO necessario per diaframma N e tempo t con luce EV100
+  const isoFor = (ev, N, t) => 100 * Math.pow(2, log2(N * N / t) - ev);
+  // tempo a ISO 100
+  const tFor = (ev, N, iso = 100) => N * N / Math.pow(2, ev + log2(iso / 100));
+
+  /* ---------- fase della luce ---------- */
+  function phaseOf(alt) {
+    if (alt >= 6) return { id: 'giorno', label: alt < 15 ? 'Giorno, luce radente' : 'Giorno' };
+    if (alt >= -4) return { id: 'oro', label: 'Ora d’oro' };
+    if (alt >= -8) return { id: 'blu', label: 'Ora blu' };
+    if (alt >= -12) return { id: 'crepuscolo', label: 'Crepuscolo profondo' };
+    return { id: 'notte', label: 'Notte' };
+  }
+  function phaseEnd(date, lat, lng) {
+    const id0 = phaseOf(sunPosition(date, lat, lng).alt).id;
+    for (let m = 2; m <= 24 * 60; m += 2) {
+      const d = new Date(date.getTime() + m * 6e4);
+      const p = phaseOf(sunPosition(d, lat, lng).alt);
+      if (p.id !== id0) return { at: d, next: p.label };
+    }
+    return null;
+  }
+
+  /* ---------- stima dell'esposizione ---------- */
+  const lerp = (a, b, x) => a + (b - a) * Math.max(0, Math.min(1, x));
+  function naturalEV(alt) {
+    if (alt >= 40) return 15;
+    if (alt >= 20) return lerp(14.3, 15, (alt - 20) / 20);
+    if (alt >= 6) return lerp(12.5, 14.3, (alt - 6) / 14);
+    if (alt >= 0) return lerp(10.5, 12.5, alt / 6);
+    if (alt >= -4) return lerp(8.5, 10.5, (alt + 4) / 4);
+    if (alt >= -8) return lerp(5.5, 8.5, (alt + 8) / 4);
+    if (alt >= -12) return lerp(2, 5.5, (alt + 12) / 4);
+    return null; // notte: dipende dalla scena
+  }
+  const WEATHER_DAY = { sereno: 0, poco: -0.7, coperto: -2, nebbia: -1.3, pioggia: -3, neve: 0.7 };
+  const WEATHER_TW = { sereno: 0, poco: -0.3, coperto: -1, nebbia: -0.7, pioggia: -1.3, neve: 0 };
+  // Luminosità della scena illuminata artificialmente (strade, monumenti, panorama di luci)
+  const CITY = { strada: 4, ritratto: 4, architettura: 5, paesaggio: 2.5 };
+  function estimateEV(alt, meteo, scena, moon) {
+    const nat = naturalEV(alt);
+    if (nat === null) {
+      let ev = CITY[scena];
+      if (meteo === 'nebbia') ev -= 0.3;
+      if (meteo === 'pioggia') ev += 0.3; // asfalto bagnato riflette
+      return { ev, src: 'luci artificiali' };
+    }
+    const off = alt >= -4 ? WEATHER_DAY[meteo] : WEATHER_TW[meteo];
+    let ev = nat + off;
+    if (alt < -4 && scena !== 'paesaggio') ev = Math.max(ev, CITY[scena] + 0.3);
+    if (alt < -4 && scena === 'paesaggio') ev = Math.max(ev, CITY.paesaggio);
+    return { ev, src: 'luce naturale' };
+  }
+
+  /* ---------- costruttori di parametri ---------- */
+  const IC = { std: 'Standard', pos: 'Positive Film', neg: 'Negative Film', hcbw: 'Hi-Contrast B&W', mono: 'Monotone', soft: 'Soft Monotone', hard: 'Hard Monotone', bleach: 'Bleach Bypass', vivid: 'Vivid' };
+
+  // Priorità diaframma a mano con ISO Auto e tempo minimo
+  function handheld(ev, N, tMin, isoMax) {
+    let iso = isoFor(ev, N, tMin), t = tMin, nd = false, note = '';
+    if (iso < 100) { // troppa luce: la fotocamera accorcia il tempo
+      t = tFor(ev, N, 100); iso = 100;
+      if (t < 1 / 4000) { nd = true; t = t * 4; note = 'Tanta luce: attiva il filtro ND o chiudi il diaframma.'; }
+    } else if (iso > isoMax) {
+      note = `Servirebbe ISO ${nearest(ISOS, iso)}: oltre il limite di ${isoMax}, la foto verrà più scura. Apri il diaframma o accetta un tempo più lungo appoggiandoti.`;
+      iso = isoMax;
+    }
+    return { iso: nearest(ISOS, Math.max(100, iso)), t, nd, note };
+  }
+  // Treppiede: ISO 100, diaframma fisso, tempo calcolato. A mano: tempo massimo 1/8 con SR.
+  function tripod(ev, N, supporto) {
+    if (supporto === 'treppiede') {
+      const t = tFor(ev, N, 100);
+      return { iso: 100, t, sr: 'Off', drive: 'Autoscatto 2 s', handheld: false };
+    }
+    // Senza treppiede: appoggio + stabilizzatore, tempo massimo 1/8
+    const N2 = Math.min(N, 4), t = Math.max(Math.min(tFor(ev, N2, 100), 1 / 8), 1 / 4000);
+    const iso = Math.max(100, isoFor(ev, N2, t));
+    return { iso: nearest(ISOS, iso), t, sr: 'On', drive: 'Autoscatto 2 s (appoggiata)', handheld: true, N: N2 };
+  }
+
+  function recipe(o) {
+    const p = [
+      ['Modalità', o.modo],
+      ['Diaframma', o.N ? fmtN(o.N) : 'Auto'],
+      ['Tempo', o.tLabel || (o.t ? fmtT(o.t) : 'Auto')],
+      ['ISO', o.isoLabel || String(o.iso)],
+      ['Filtro ND', o.nd ? 'On' : 'Off'],
+      ['Shake Reduction', o.sr || 'On'],
+      ['Messa a fuoco', o.fuoco],
+      ['Esposimetro', o.misura || 'Multisegmento'],
+      ['Compensazione', fmtEV(o.comp || 0)],
+      ['Bil. del bianco', o.wb || 'Auto'],
+      ['Image Control (GRKit off)', o.ic || IC.std],
+      ['Scatto', o.drive || 'Singolo'],
+      ['Formato', 'RAW+JPEG'],
+    ];
+    if (o.extra) for (const x of o.extra) p.push(x);
+    return { id: o.id, titolo: o.titolo, idea: o.idea, uslot: o.uslot || null, params: p, consigli: (o.consigli || []).filter(Boolean), avviso: o.avviso || '' };
+  }
+
+
+
+  /* ---------- pianificazione: luna, centro galattico, allineamenti ---------- */
+  // Sorgere e tramonto della luna nel giorno locale (ricerca per passi + bisezione)
+  function moonTimes(date, lat, lng) {
+    const d0 = new Date(date); d0.setHours(0, 0, 0, 0);
+    const h0 = 0.133; // correzione per rifrazione e parallasse (gradi)
+    const alt = t => moonInfo(new Date(t), lat, lng).alt - h0;
+    const out = {};
+    let tPrev = d0.getTime(), aPrev = alt(tPrev);
+    for (let m = 10; m <= 1440; m += 10) {
+      const t = d0.getTime() + m * 6e4, a = alt(t);
+      if ((aPrev < 0) !== (a < 0)) {
+        let lo = tPrev, hi = t;
+        for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; ((alt(lo) < 0) !== (alt(mid) < 0)) ? hi = mid : lo = mid; }
+        const tt = new Date((lo + hi) / 2), key = aPrev < 0 ? 'rise' : 'set';
+        if (!out[key]) { out[key] = tt; out[key + 'Az'] = moonInfo(tt, lat, lng).az; }
+      }
+      tPrev = t; aPrev = a;
+    }
+    return out;
+  }
+  // Centro galattico (Sgr A*): AR 266,4°, Dec −29,0°
+  function galacticCenter(date, lat, lng) {
+    const lw = rad * -lng, phi = rad * lat, d = toDays(date), ra = rad * 266.405, dec = rad * -29.008;
+    const H = siderealTime(d, lw) - ra;
+    return { alt: altitude(H, phi, dec) / rad, az: (azimuth(H, phi, dec) / rad + 180 + 360) % 360 };
+  }
+  function bearing(lat1, lon1, lat2, lon2) {
+    const p1 = lat1 * rad, p2 = lat2 * rad, dl = (lon2 - lon1) * rad;
+    return (Math.atan2(sin(dl) * cos(p2), cos(p1) * sin(p2) - sin(p1) * cos(p2) * cos(dl)) / rad + 360) % 360;
+  }
+  function distance(lat1, lon1, lat2, lon2) {
+    const p1 = lat1 * rad, p2 = lat2 * rad, dp = p2 - p1, dl = (lon2 - lon1) * rad;
+    const a = sin(dp / 2) ** 2 + cos(p1) * cos(p2) * sin(dl / 2) ** 2;
+    return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function destination(lat, lon, brg, dist) {
+    const dr = dist / 6371000, b = brg * rad, p1 = lat * rad, l1 = lon * rad;
+    const p2 = asin(sin(p1) * cos(dr) + cos(p1) * sin(dr) * cos(b));
+    const l2 = l1 + Math.atan2(sin(b) * sin(dr) * cos(p1), cos(dr) - sin(p1) * sin(p2));
+    return [p2 / rad, l2 / rad];
+  }
+  const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+  // Momenti in cui sole o luna, bassi sull'orizzonte (altezza tra minAlt e maxAlt), sono nella direzione brg
+  function findAlignments(lat, lon, brg, start, days, opts) {
+    const o = Object.assign({ minAlt: -1, maxAlt: 12, tol: 1, step: 4 }, opts || {});
+    const res = [], bodies = [['sole', (t) => sunPosition(t, lat, lon)], ['luna', (t) => moonInfo(t, lat, lon)]];
+    const t0 = start.getTime(), t1 = t0 + days * 864e5, st = o.step * 6e4;
+    for (const [name, pos] of bodies) {
+      let best = null;
+      for (let t = t0; t <= t1; t += st) {
+        const d = new Date(t), p = pos(d), ok = p.alt >= o.minAlt && p.alt <= o.maxAlt, diff = angDiff(p.az, brg);
+        if (ok && diff < o.tol) {
+          if (!best || diff < best.diff) best = { body: name, at: d, diff, alt: p.alt, az: p.az, rising: pos(new Date(t + 6e4)).alt > p.alt, frac: name === 'luna' ? p.fraction : null };
+        } else if (best) { res.push(best); best = null; }
+      }
+      if (best) res.push(best);
+    }
+    return res.sort((a, b) => a.at - b.at);
+  }
+
+  /* ---------- calcolatori GR IV ---------- */
+  // Obiettivo 18,3 mm, APS-C 23,5 × 15,6 mm, 6192 px → pixel 3,8 µm; cerchio di confusione 0,02 mm
+  const GR4 = { f: 18.3, sw: 23.5, sh: 15.6, px: 6192, coc: 0.02, crop: 1.53 };
+  const hyperfocal = N => (GR4.f * GR4.f) / (N * GR4.coc) + GR4.f; // mm
+  function dof(N, s) { // s in metri → limiti in metri
+    const H = hyperfocal(N), S = s * 1000, f = GR4.f;
+    const near = S * (H - f) / (H + S - 2 * f), far = S >= H ? Infinity : S * (H - f) / (H - S);
+    return { near: near / 1000, far: far === Infinity ? Infinity : far / 1000, H: H / 1000 };
+  }
+  const pitch = () => GR4.sw / GR4.px * 1000; // µm
+  const npf = N => (35 * N + 30 * pitch()) / GR4.f; // secondi, stelle puntiformi
+  const rule500 = () => 500 / (GR4.f * GR4.crop);
+  const fov = () => ({ h: 2 * Math.atan(GR4.sw / (2 * GR4.f)) / rad, v: 2 * Math.atan(GR4.sh / (2 * GR4.f)) / rad });
+  const ndTime = (t, stops) => t * Math.pow(2, stops);
+  function trails(minutes, exp, gap) { // Interval Composite / star trail
+    const n = Math.floor(minutes * 60 / (exp + gap));
+    return { frames: n, arc: minutes / 60 * 15 }; // gradi di rotazione del cielo
+  }
+
+  /* ---------- GRKit 1.8: film look, grana, glow, formato ---------- */
+  // Nomi delle voci come nel menu GRKit (grkit.app/docs). Il film look sostituisce l'Image Control
+  // e modifica solo il JPEG: il RAW resta intatto.
+  function grkitFor(id, meteo) {
+    const M = {
+      'snap': meteo === 'sereno' ? ['Portra 400', 'Auto', 'Off', 'Nessuno'] : ['UltraMax 400', 'Auto', 'Off', 'Nessuno'],
+      'ombre': ['Tri-X 400', 'Strong', 'Off', '1:1'],
+      'mosso': ['Ektachrome E100', 'Weak', 'Off', '16:9'],
+      'nebbia': ['Tri-X 400', 'Weak', 'Bloom', '4:3'],
+      'riflessi': ['Superia 400', 'Auto', 'Off', '3:4'],
+      'ritratto': ['Portra 160', 'Weak', 'Off', 'Crop 40 mm'],
+      'controluce': ['Kodachrome 64', 'Auto', 'Halation', '2.35:1'],
+      'radente': ['Portra 400', 'Auto', 'Bloom', 'Nessuno'],
+      'stella': ['Velvia 100', 'Weak', 'Off', 'Nessuno'],
+      'snap-oro': ['Gold 200', 'Auto', 'Off', '1:1'],
+      'blu-tre': ['Ektar 100', 'Weak', 'Bloom', 'XPan 65:24'],
+      'blu-mano': ['CineStill 800T', 'Auto', 'Halation', '2.35:1'],
+      'blu-sagome': ['Velvia 100', 'Weak', 'Off', 'Nessuno'],
+      'notte-mano': ['Vision3 500T', 'Auto', 'Halation', '2.35:1'],
+      'notte-tre': ['Portra 800', 'Weak', 'Bloom', 'XPan 65:24'],
+      'notte-bn': ['Tri-X 400', 'Extra Strong', 'Off', 'Nessuno'],
+      'scie': ['Vision3 500T', 'Weak', 'Halation', 'XPan 65:24'],
+      'icm': ['CineStill 800T', 'Auto', 'Halation', 'Nessuno'],
+    };
+    const g = M[id]; if (!g) return [];
+    return [['Film Look', g[0]], ['Grain', g[1] === 'Auto' ? 'Auto (segue la pellicola)' : g[1]], ['Glow', g[2]], ['Formato / Crop', g[3]]];
+  }
+
+  /* ---------- ricette per fase ---------- */
+  function buildRecipes(ctx) {
+    const { ev, phase, meteo, scena, supporto, moon } = ctx;
+    const R = [];
+    const wbDay = meteo === 'coperto' || meteo === 'pioggia' ? 'Nuvoloso (scalda un po’)' : 'Luce diurna';
+    const tripodLabel = supporto === 'treppiede' ? 'Treppiede' : 'Appoggio stabile';
+
+    if (phase === 'giorno') {
+      const Nsnap = meteo === 'sereno' || meteo === 'neve' ? 8 : 5.6;
+      const h = handheld(ev, Nsnap, 1 / 500, 3200);
+      R.push(recipe({ id: 'snap', titolo: 'Snap a zona', idea: 'Fuoco fisso a 2,5 m e tutto nitido da circa 1,5 m all’infinito: scatti senza guardare il monitor, avvicinandoti molto ai soggetti.',
+        modo: 'Sn (Snap)', N: Nsnap, t: h.t, iso: h.iso, isoLabel: `Auto, max 3200 → circa ${h.iso}`, nd: h.nd, fuoco: 'Snap 2,5 m + Full Press Snap On',
+        comp: meteo === 'neve' ? 1 : (meteo === 'sereno' ? -0.3 : 0), wb: wbDay, ic: meteo === 'sereno' ? IC.pos : IC.neg,
+        consigli: ['Imposta ISO Auto con tempo minimo 1/500 (A2 → ISO Setting).', 'Tieni la fotocamera all’altezza del petto: le persone non si mettono in posa.', h.note] }));
+      if (meteo === 'sereno' || meteo === 'poco' || meteo === 'neve') {
+        const h2 = handheld(ev - 1, 8, 1 / 250, 1600);
+        R.push(recipe({ id: 'ombre', titolo: 'Ombre dure e geometrie', idea: 'Esponi per la luce e lascia annegare le ombre nel nero: cerca una lama di sole su un muro e aspetta che qualcuno ci entri.',
+          modo: 'Av', N: 8, t: h2.t, iso: h2.iso, isoLabel: `Auto → circa ${h2.iso}`, fuoco: 'Select AF sul punto in luce, poi ricomponi', misura: 'Spot sulla zona illuminata',
+          comp: -1, ic: IC.hcbw, wb: 'Auto', consigli: ['Nel B&N ad alto contrasto le ombre diventano forme grafiche.', 'Controlla l’istogramma: i neri possono toccare il bordo sinistro, le luci no.'] }));
+      }
+      // Mosso intenzionale: tempo lungo di giorno con ND
+      const tBlur = 1 / 15;
+      let Nb = Math.sqrt(Math.pow(2, ev) * tBlur), nd = false;
+      if (Nb > 16) { nd = true; Nb = Math.sqrt(Math.pow(2, ev - 2) * tBlur); }
+      const Nbr = Math.max(2.8, Math.min(16, Nb));
+      const isoB = nearest(ISOS, Math.max(100, isoFor(ev - (nd ? 2 : 0), Nbr, tBlur)));
+      R.push(recipe({ id: 'mosso', titolo: 'Mosso intenzionale', idea: 'Le persone diventano scie mentre lo sfondo resta fermo (oppure fai un panning seguendo un ciclista a 1/30).',
+        modo: 'Tv', N: Nbr, t: tBlur, iso: isoB, isoLabel: `${isoB}`, nd, fuoco: 'Snap 2,5 m oppure MF sul punto di passaggio', comp: 0, wb: wbDay, ic: meteo === 'sereno' ? IC.std : IC.bleach,
+        consigli: [nd ? 'Il filtro ND (A2 → ND Filter) serve per arrivare a tempi lunghi con tanta luce.' : '', 'Appoggia i gomiti al corpo o la fotocamera a un muretto.', Nb > 16 && nd && Math.sqrt(Math.pow(2, ev - 2) * tBlur) > 16 ? 'Anche con l’ND la luce è troppa: prova 1/30.' : ''] }));
+      if (meteo === 'nebbia') R.unshift(recipe({ id: 'nebbia', titolo: 'Strati nella nebbia', idea: 'Più gli oggetti sono lontani, più spariscono: componi su piani diversi (un albero vicino, una sagoma media, il vuoto dietro).',
+        modo: 'Av', N: 5.6, t: handheld(ev, 5.6, 1 / 125, 3200).t, iso: handheld(ev, 5.6, 1 / 125, 3200).iso, isoLabel: `Auto → circa ${handheld(ev, 5.6, 1 / 125, 3200).iso}`, fuoco: 'Select AF su un soggetto vicino e contrastato',
+        comp: 0.7, ic: IC.soft, consigli: ['La nebbia inganna l’esposimetro e rende tutto grigio: la compensazione positiva la rende bianca.'] }));
+      if (meteo === 'pioggia') R.unshift(recipe({ id: 'riflessi', titolo: 'Riflessi nelle pozzanghere', idea: 'Abbassa la fotocamera a pochi centimetri da una pozzanghera: la città si capovolge e le figure camminano nel riflesso.',
+        modo: 'Av', N: 4, t: handheld(ev, 4, 1 / 250, 6400).t, iso: handheld(ev, 4, 1 / 250, 6400).iso, isoLabel: `Auto → circa ${handheld(ev, 4, 1 / 250, 6400).iso}`, fuoco: 'Select AF sul riflesso, non sull’acqua', comp: -0.3, ic: IC.pos,
+        consigli: ['Gli ombrelli colorati sono il soggetto perfetto contro un fondo grigio.', 'Asciuga spesso l’obiettivo: la GR IV non è tropicalizzata.'] }));
+      if (scena === 'ritratto') {
+        const hr = handheld(ev, 2.8, 1 / 250, 3200);
+        R.push(recipe({ id: 'ritratto', titolo: 'Ritratto ambientato', idea: 'A 28 mm il ritratto racconta il luogo: soggetto a un metro, con lo sfondo leggibile. Mettilo in ombra aperta, con il cielo luminoso alle spalle.',
+          modo: 'Av', N: 2.8, t: hr.t, iso: hr.iso, isoLabel: `Auto → circa ${hr.iso}`, nd: hr.nd, fuoco: 'AF con riconoscimento del volto/occhi', comp: 0.3, ic: IC.neg, wb: 'Auto',
+          consigli: ['Non mettere il volto ai bordi del fotogramma: il grandangolo lo deforma.', hr.note] }));
+      }
+    }
+
+    if (phase === 'oro') {
+      const h = handheld(ev, 8, 1 / 250, 3200);
+      R.push(recipe({ id: 'controluce', titolo: 'Controluce e silhouette', idea: 'Metti il sole dietro le persone: esponendo per il cielo le figure diventano sagome nere e nette. Cerca profili riconoscibili, come un cappello o un gesto.',
+        modo: 'Av', N: 8, t: h.t, iso: h.iso, isoLabel: `Auto → circa ${h.iso}`, nd: h.nd, fuoco: 'Snap 5 m o Select AF sul bordo della sagoma', misura: 'Prioritaria luci alte (Highlight-weighted)', comp: -1.7, wb: 'Luce diurna (conserva il calore)', ic: IC.pos,
+        consigli: ['Stacca le sagome una dall’altra: dove si sovrappongono diventano una macchia.', h.note] }));
+      const h2 = handheld(ev, 2.8, 1 / 250, 3200);
+      R.push(recipe({ id: 'radente', titolo: 'Luce calda radente', idea: 'Gira le spalle al sole: volti, facciate e selciato si accendono di arancio e le ombre lunghe disegnano la scena.',
+        modo: 'Av', N: 2.8, t: h2.t, iso: h2.iso, isoLabel: `Auto → circa ${h2.iso}`, nd: h2.nd, fuoco: 'Select AF / riconoscimento volto', comp: -0.3, wb: 'Ombra (ancora più caldo) o Luce diurna', ic: IC.pos,
+        consigli: ['Il momento migliore dura pochi minuti: preparati prima che il sole tocchi l’orizzonte.'] }));
+      if (meteo === 'sereno' || meteo === 'poco') R.push(recipe({ id: 'stella', titolo: 'Stella solare', idea: 'Con il diaframma chiuso, il sole che spunta dal bordo di un edificio o tra i rami diventa una stella a raggi.',
+        modo: 'Av', N: 16, t: handheld(ev + 2, 16, 1 / 125, 1600).t, iso: handheld(ev + 2, 16, 1 / 125, 1600).iso, isoLabel: `Auto → circa ${handheld(ev + 2, 16, 1 / 125, 1600).iso}`, fuoco: 'Snap ∞ o MF all’infinito', comp: -1, misura: 'Spot (non sul sole)', ic: IC.std,
+        consigli: ['Lascia vedere solo una piccola parte del disco solare: l’effetto è più netto.', 'Non guardare il sole a lungo sul monitor.'] }));
+      R.push(buildSnapLow(ev, meteo));
+    }
+
+    if (phase === 'blu' || phase === 'crepuscolo') {
+      const N = 8, tp = tripod(ev, N, supporto);
+      R.push(recipe({ id: 'blu-tre', titolo: 'Ora blu: cielo e luci in equilibrio', idea: 'Il cielo blu intenso e le luci calde dei lampioni hanno la stessa luminosità solo per una ventina di minuti: è il momento dei panorami e delle facciate.',
+        modo: tp.handheld ? 'Av' : 'M', N: tp.N || N, t: tp.t, iso: tp.iso, sr: tp.sr, drive: tp.drive, fuoco: 'AF su un punto illuminato, poi MF + Focus Peaking', comp: 0, wb: '4500 K (cielo blu, luci calde)', ic: IC.std,
+        extra: [['Slow Shutter NR', tp.handheld ? 'Off' : 'On'], ['Supporto', tripodLabel]], uslot: tp.handheld ? null : 'U2',
+        consigli: ['Scatta una foto ogni 5 minuti: la migliore spesso è quella in cui il cielo è ancora blu e non nero.', tp.handheld ? 'Senza treppiede appoggiala a un muretto: tempo massimo circa 1/8 con lo stabilizzatore.' : 'Con il vento il treppiede vibra: appesantiscilo o abbassalo.'] }));
+      const h = handheld(ev, 2.8, 1 / 30, 6400);
+      R.push(recipe({ id: 'blu-mano', titolo: 'Ora blu a mano libera', idea: 'Passanti sotto i primi lampioni accesi, con il cielo ancora colorato dietro: la luce mista è l’ingrediente.',
+        modo: 'Av', N: 2.8, t: h.t, iso: h.iso, isoLabel: `Auto, max 6400, tempo min 1/30 → circa ${h.iso}`, fuoco: 'Select AF su zone illuminate', comp: -0.7, wb: 'Auto', ic: IC.std, uslot: 'U1',
+        consigli: ['A 1/30 le persone che camminano sono leggermente mosse: va bene, dà movimento.', h.note] }));
+      const hs = handheld(ev - 1.3, 5.6, 1 / 60, 3200);
+      R.push(recipe({ id: 'blu-sagome', titolo: 'Sagome contro il cielo blu', idea: 'Inquadra dal basso campanili, alberi o persone contro il cielo: diventano sagome nere su un blu profondo.',
+        modo: 'Av', N: 5.6, t: hs.t, iso: hs.iso, isoLabel: `Auto → circa ${hs.iso}`, fuoco: 'Select AF sul contorno', misura: 'Spot sul cielo', comp: -1.3, wb: 'Luce diurna', ic: IC.pos, consigli: [] }));
+    }
+
+    if (phase === 'notte') {
+      const h = handheld(ev, 2.8, 1 / 60, 6400);
+      R.push(recipe({ id: 'notte-mano', titolo: 'Notte a mano libera', idea: 'Persone nelle pozze di luce dei lampioni, vetrine e portoni illuminati: aspetta che il soggetto entri nella luce e lascia scuro il resto.',
+        modo: 'Av', N: 2.8, t: h.t, iso: h.iso, isoLabel: `Auto, max 6400, tempo min 1/60 → circa ${h.iso}`, nd: false, fuoco: 'Select AF / Pinpoint su zone illuminate', comp: -0.7, wb: 'Auto (o 3800 K per luci meno arancioni)', ic: IC.std, uslot: 'U1',
+        extra: [['Highlight Correction', 'On']], consigli: [h.note, 'Lo schermo a luminosità alta inganna: giudica l’esposizione dall’istogramma.'] }));
+      const N = scena === 'paesaggio' ? 8 : 5.6, tp = tripod(ev, N, supporto);
+      R.push(recipe({ id: 'notte-tre', titolo: scena === 'paesaggio' ? 'Panorama di luci' : 'Facciate e monumenti illuminati', idea: scena === 'paesaggio' ? 'La pianura e la città diventano un tappeto di punti luminosi. Metti in primo piano un elemento scuro riconoscibile (una ringhiera, una cappella) per dare profondità.' : 'Tempi lunghi a ISO bassi: pietra e intonaco mostrano la trama, i passanti spariscono o diventano fantasmi.',
+        modo: tp.handheld ? 'Av' : 'M', N: tp.N || N, t: tp.t, iso: tp.iso, sr: tp.sr, drive: tp.drive, fuoco: 'MF (all’infinito per il panorama) + Focus Peaking', comp: 0, wb: scena === 'paesaggio' ? '4000 K' : 'Auto', ic: IC.std,
+        extra: [['Slow Shutter NR', tp.handheld ? 'Off' : 'On'], ['Supporto', tripodLabel]], uslot: tp.handheld ? null : 'U2',
+        consigli: [tp.t > 30 ? 'Più di 30″: imposta B o T in modalità M (con ISO fisso) e conta il tempo.' : '', tp.handheld ? '' : 'Con Slow Shutter NR attivo la fotocamera lavora per un tempo pari all’esposizione: non spegnerla.', tp.handheld ? 'Senza treppiede appoggiala bene e usa l’autoscatto; più ISO = più rumore.' : ''] }));
+      const hb = handheld(ev, 4, 1 / 125, 12800);
+      R.push(recipe({ id: 'notte-bn', titolo: 'Street notturna in B&N', idea: 'Contrasto estremo e grana: figure che attraversano un fascio di luce, ombre lunghe proiettate dai lampioni, riflessi.',
+        modo: 'Sn (Snap)', N: 4, t: hb.t, iso: hb.iso, isoLabel: `Auto, max 12800, tempo min 1/125 → circa ${hb.iso}`, fuoco: 'Snap 2,5 m + Full Press Snap On', comp: -1, wb: 'Auto', ic: IC.hcbw, uslot: 'U3',
+        consigli: ['Ad alti ISO la grana in bianco e nero è un pregio, non un difetto.', hb.note] }));
+      if (supporto === 'treppiede') {
+        R.push(recipe({ id: 'scie', titolo: 'Scie di luce (Interval Composite)', idea: 'Fari delle auto sui tornanti o torce in movimento: la fotocamera somma molti scatti e tiene solo le parti più luminose.',
+          modo: 'M', N: 8, t: Math.max(2, Math.min(8, tFor(ev, 8))), iso: 100, sr: 'Off (forzato)', drive: 'Interval Composite (A3 → Drive Mode)', fuoco: 'MF, fuoco bloccato', comp: 0, wb: '4000 K', ic: IC.std,
+          consigli: ['Tempo di ripresa: 10–20 minuti. Fuoco, esposizione e bilanciamento si bloccano sul primo scatto.'] }));
+      } else {
+        const ti = 1 / 4, Ni = 8, isoI = nearest(ISOS, Math.max(100, isoFor(ev, Ni, ti)));
+        R.push(recipe({ id: 'icm', titolo: 'Luci in movimento (ICM)', idea: 'Muovi volontariamente la fotocamera durante lo scatto: le luci diventano pennellate. Prova movimenti verticali o piccole rotazioni.',
+          modo: 'Tv', N: Ni, t: ti, iso: isoI, isoLabel: `${isoI}`, sr: 'Off', fuoco: 'MF o Snap', comp: -0.7, wb: 'Auto', ic: IC.vivid,
+          consigli: ['Fai molti scatti: ognuno è diverso e solo pochi riescono.'] }));
+      }
+    }
+    return R.slice(0, 4).map(r => (r.grkit = grkitFor(r.id, meteo), r));
+  }
+  function buildSnapLow(ev, meteo) {
+    const h = handheld(ev, 5.6, 1 / 250, 6400);
+    return recipe({ id: 'snap-oro', titolo: 'Snap con ombre lunghe', idea: 'Il sole basso allunga le ombre delle persone fino a farle diventare il soggetto: inquadra il marciapiede con le ombre e taglia i corpi.',
+      modo: 'Sn (Snap)', N: 5.6, t: h.t, iso: h.iso, isoLabel: `Auto → circa ${h.iso}`, nd: h.nd, fuoco: 'Snap 2,5 m', comp: -0.7, wb: 'Luce diurna', ic: meteo === 'sereno' ? IC.hard : IC.pos, consigli: [h.note] });
+  }
+
+  /* ---------- consigli generali ---------- */
+  function buildTips(ctx) {
+    const { phase, meteo, temp, vento, moon, sun, end, scena } = ctx, T = [];
+    if (end) T.push(`${ctx.phaseLabel} fino alle ${hhmm(end.at)}, poi ${end.next.toLowerCase()}.`);
+    if (sun.alt > -4) T.push(`Il sole è a ${dirName(sun.az)}, ${Math.round(sun.alt)}° sopra l’orizzonte${sun.alt < 15 && sun.alt > 0 ? ': luce bassa e calda, ombre lunghe' : ''}.`);
+    if (phase === 'notte' || phase === 'crepuscolo') {
+      if (moon.up) T.push(`${moon.name} illuminata al ${Math.round(moon.fraction * 100)}%, a ${dirName(moon.az)}. ${moon.fraction > 0.5 ? 'Per la luna da sola: f/8, 1/250, ISO 100, spot sulla luna, compensazione 0.' : ''}`.trim());
+      else T.push(`${moon.name}, sotto l’orizzonte: cielo più scuro, luci artificiali protagoniste.`);
+      T.push('Abbassa la luminosità del monitor (E3 → LCD Setting) a −2/−3 e giudica dall’istogramma.');
+    }
+    if (meteo === 'nebbia') T.push(phase === 'notte' ? 'Con la nebbia i lampioni fanno aloni e fasci visibili: mettili in controluce dietro una figura.' : 'Nebbia: le distanze si appiattiscono, cerca soggetti isolati e vicini.');
+    if (meteo === 'pioggia') T.push(phase === 'notte' ? 'Asfalto bagnato = specchio: le luci si raddoppiano. Abbassati e inquadra i riflessi.' : 'Pioggia: proteggi la fotocamera, non è tropicalizzata. Cerca riflessi e ombrelli.');
+    if (meteo === 'neve') T.push('Neve: l’esposimetro la rende grigia, compensa +0,7/+1 e controlla le alte luci.');
+    if (meteo === 'coperto' && phase === 'giorno') T.push('Cielo coperto: luce morbida, ottima per ritratti e per il bianco e nero; evita di includere troppo cielo bianco.');
+    if (temp !== null && temp !== undefined && temp < 5) T.push(`Fa freddo (${Math.round(temp)}°): tieni la batteria di riserva in una tasca interna, si scarica prima.`);
+    if (vento !== null && vento !== undefined && vento > 20) T.push(`Vento a ${Math.round(vento)} km/h: il treppiede vibra, abbassalo e appendi lo zaino al gancio centrale.`);
+    T.push('Formato RAW+JPEG: il JPEG porta il film look GRKit (o l’Image Control), il RAW resta neutro e ti salva esposizione e bilanciamento.');
+    T.push('GRKit e U1–U3: salva i profili da MENU › GRKit › GRKit Settings › Mode Dial › Save Current Settings. Se li salvi dal menu D1 della fotocamera, il look GRKit di quella posizione si perde.');
+    if (scena === 'strada') T.push('Idea originale: scegli una “scena” (un arco, una lama di luce, un portone) e aspetta che entri la persona giusta, invece di inseguire i soggetti.');
+    if (scena === 'architettura') T.push('Idea originale: a 28 mm avvicinati a un dettaglio e lascia l’edificio intero sullo sfondo, oppure tieni la fotocamera perfettamente in bolla (livella elettronica) per linee verticali dritte.');
+    if (scena === 'paesaggio') T.push('Idea originale: un primo piano forte (sasso, ringhiera, persona) a meno di un metro rende il panorama tridimensionale.');
+    if (scena === 'ritratto') T.push('Idea originale: ritrai la persona dentro la luce del luogo (sotto un lampione, in una porta illuminata), non davanti a uno sfondo qualsiasi.');
+    return T;
+  }
+
+  function analyze(input) {
+    const date = input.date || new Date(), lat = input.lat, lon = input.lon;
+    const meteo = input.meteo || 'sereno', scena = input.scena || 'strada', supporto = input.supporto || 'mano';
+    const sun = sunPosition(date, lat, lon), ph = phaseOf(sun.alt), moon = moonInfo(date, lat, lon);
+    const times = sunTimes(date, lat, lon, [-0.833, 6, -4, -8, -12]);
+    const est = estimateEV(sun.alt, meteo, scena, moon);
+    const end = phaseEnd(date, lat, lon);
+    const ctx = { ev: est.ev, phase: ph.id, phaseLabel: ph.label, meteo, scena, supporto, moon, sun, end, temp: input.temp, vento: input.vento };
+    return {
+      sun: { alt: sun.alt, az: sun.az, dir: dirName(sun.az) }, moon, phase: ph, end, times,
+      ev: Math.round(est.ev * 10) / 10, evSource: est.src,
+      recipes: buildRecipes(ctx), tips: buildTips(ctx),
+    };
+  }
+
+  // Altezza del sole ogni 10 minuti nella giornata (per la barra della luce)
+  function dayProfile(date, lat, lon) {
+    const d0 = new Date(date); d0.setHours(0, 0, 0, 0);
+    const out = [];
+    for (let m = 0; m <= 1440; m += 10) {
+      const d = new Date(d0.getTime() + m * 6e4);
+      out.push({ m, alt: sunPosition(d, lat, lon).alt });
+    }
+    return out;
+  }
+
+  root.GR = { analyze, dayProfile, phaseOf, sunPosition, sunTimes, moonInfo, moonTimes, galacticCenter, bearing, distance, destination, findAlignments, dirName, hyperfocal, dof, npf, rule500, fov, ndTime, trails, pitch, GR4, hhmm, fmtT, fmtEV, estimateEV };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+{
+const PLACES=[
+  {id:'gps',n:'Posizione attuale (GPS)'},
+  {id:'sacromonte',n:'Sacro Monte di Varese',lat:45.8606,lon:8.7915},
+  {id:'campofiori',n:'Campo dei Fiori',lat:45.8692,lon:8.7716},
+  {id:'varese',n:'Varese centro',lat:45.8183,lon:8.8258},
+  {id:'castiglione',n:'Castiglione Olona',lat:45.7537,lon:8.8724},
+  {id:'lagovarese',n:'Lago di Varese (Gavirate)',lat:45.8436,lon:8.7190},
+  {id:'milano',n:'Milano Duomo',lat:45.4642,lon:9.1900},
+  {id:'malaga',n:'Málaga centro',lat:36.7213,lon:-4.4214},
+  {id:'custom',n:'Altro luogo (coordinate)…'}];
+const METEO=[['sereno','Sereno'],['poco','Poco nuvoloso'],['coperto','Coperto'],['nebbia','Nebbia'],['pioggia','Pioggia'],['neve','Neve']];
+const SCENA=[['strada','Strada e persone'],['architettura','Architettura'],['paesaggio','Panorama'],['ritratto','Ritratto']];
+const SUPP=[['mano','A mano libera'],['treppiede','Treppiede']];
+const COL={notte:'#060b22',crepuscolo:'#26359e',blu:'#3b4fd8',oro:'#f7a843',giorno:'#4fc1c6'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=(el,name,list)=>{$(el).innerHTML=list.map(([v,l])=>`<input type="radio" name="${name}" id="${name}-${v}" value="${v}"><label for="${name}-${v}">${l}</label>`).join('')};
+$('luogo').innerHTML=PLACES.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');
+chips('meteo','meteo',METEO);chips('scena','scena',SCENA);chips('supporto','supporto',SUPP);
+const pad=n=>String(n).padStart(2,'0');
+const localISO=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+let saved={};try{saved=JSON.parse(localStorage.getItem('grluce')||'{}')}catch(e){}
+const setRadio=(n,v)=>{const r=document.querySelector(`input[name=${n}][value="${v}"]`);if(r)r.checked=true};
+$('luogo').value=saved.luogo||('geolocation' in navigator?'gps':'sacromonte');
+$('lat').value=saved.lat||'';$('lon').value=saved.lon||'';
+setRadio('meteo',saved.meteo||'sereno');setRadio('scena',saved.scena||'strada');setRadio('supporto',saved.supporto||'mano');
+$('quando').value=localISO(new Date());
+const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
+
+let gpsPos=null,gpsBusy=false,manualMeteo=false,tempAuto=true,lastWind=null;
+const wx={};
+function askGPS(){
+  if(gpsBusy)return;
+  if(!('geolocation' in navigator)){gpsFail('Questo browser non dà la posizione.');return}
+  gpsBusy=true;$('geoStatus').textContent='Rilevo la posizione…';
+  try{
+    navigator.geolocation.getCurrentPosition(p=>{gpsBusy=false;gpsPos={lat:p.coords.latitude,lon:p.coords.longitude};
+      $('geoStatus').textContent=`Posizione rilevata: ${gpsPos.lat.toFixed(4)}, ${gpsPos.lon.toFixed(4)} (±${Math.round(p.coords.accuracy)} m)`;render()},
+      e=>{gpsBusy=false;gpsFail(e.code===1?'Posizione non consentita: in Safari tocca “aA” › Impostazioni sito › Posizione › Consenti.':'Posizione non disponibile qui.')},
+      {enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+  }catch(e){gpsBusy=false;gpsFail('Posizione non disponibile qui.')}
+}
+function gpsFail(msg){$('geoStatus').textContent=msg+' Scegli un luogo dall’elenco.';if($('luogo').value==='gps'){$('luogo').value='sacromonte';render()}}
+function wxMap(code,cloud){
+  if(code===45||code===48)return['nebbia','nebbia'];
+  if((code>=51&&code<=67)||(code>=80&&code<=82))return['pioggia','pioggia'];
+  if(code>=95)return['pioggia','temporale'];
+  if((code>=71&&code<=77)||code===85||code===86)return['neve','neve'];
+  if(cloud<25)return['sereno',`sereno, nuvole ${cloud}%`];
+  if(cloud<70)return['poco',`poco nuvoloso, nuvole ${cloud}%`];
+  return['coperto',`coperto, nuvole ${cloud}%`];
+}
+function loadWx(lat,lon){
+  const k=lat.toFixed(2)+','+lon.toFixed(2);
+  if(wx[k])return wx[k];
+  wx[k]={state:'loading'};
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&hourly=temperature_2m,weather_code,cloud_cover,wind_speed_10m&wind_speed_unit=kmh&timezone=auto&past_days=1&forecast_days=10`;
+  fetch(url).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{wx[k]={state:'ok',h:j.hourly};render()})
+    .catch(()=>{wx[k]={state:'err'};render()});
+  return wx[k];
+}
+function applyWx(lat,lon,date){
+  const w=loadWx(lat,lon),st=$('wxStatus');
+  if(w.state==='loading'){st.textContent='Scarico le previsioni…';return}
+  if(w.state==='err'){st.textContent='Meteo automatico non disponibile qui: scegli tu le condizioni.';lastWind=null;return}
+  const d=new Date(date);d.setMinutes(d.getMinutes()+30,0,0);d.setMinutes(0);
+  const i=w.h.time.indexOf(localISO(d));
+  if(i<0){st.textContent='Data fuori dalle previsioni (circa 10 giorni): scegli tu le condizioni.';lastWind=null;return}
+  const [m,txt]=wxMap(w.h.weather_code[i],w.h.cloud_cover[i]),t=w.h.temperature_2m[i];lastWind=w.h.wind_speed_10m[i];
+  st.textContent=`Previsto per le ${pad(d.getHours())}:00: ${txt}, ${Math.round(t)}°, vento ${Math.round(lastWind)} km/h.`+(manualMeteo?' Hai scelto tu il meteo.':'');
+  if(!manualMeteo)setRadio('meteo',m);
+  if(tempAuto)$('temp').value=Math.round(t);
+}
+function render(){
+  const pid=$('luogo').value,custom=pid==='custom',gps=pid==='gps';
+  $('coords').style.display=custom?'flex':'none';
+  if(gps&&!gpsPos){askGPS();$('phase').textContent='Rilevo la posizione…';return}
+  const p=PLACES.find(x=>x.id===pid);
+  const lat=gps?gpsPos.lat:custom?parseFloat($('lat').value):p.lat,lon=gps?gpsPos.lon:custom?parseFloat($('lon').value):p.lon;
+  const state={luogo:pid,lat:$('lat').value,lon:$('lon').value,meteo:val('meteo'),scena:val('scena'),supporto:val('supporto')};
+  try{localStorage.setItem('grluce',JSON.stringify(state))}catch(e){}
+  if(!isFinite(lat)||!isFinite(lon)){$('phase').textContent='Inserisci le coordinate';return}
+  const date=$('quando').value?new Date($('quando').value):new Date();
+  applyWx(lat,lon,date);state.meteo=val('meteo');
+  const t=$('temp').value===''?null:parseFloat($('temp').value);
+  cur={lat,lon,date};
+  const r=GR.analyze({date,lat,lon,meteo:state.meteo,scena:state.scena,supporto:state.supporto,temp:t,vento:lastWind});
+  $('placeLbl').textContent=(gps?'Posizione attuale':custom?`${lat.toFixed(3)}, ${lon.toFixed(3)}`:p.n)+' · '+date.toLocaleString('it-IT',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  $('phase').textContent=r.phase.label;
+  $('until').textContent=r.end?`fino alle ${GR.hhmm(r.end.at)}, poi ${r.end.next.toLowerCase()}`:'';
+  $('sEv').textContent=String(r.ev).replace('.',',');
+  $('sSun').textContent=`${Math.round(r.sun.alt)}°`;
+  $('sSunL').textContent=r.sun.alt>0?`sole a ${r.sun.dir}`:`sole sotto l’orizzonte`;
+  $('sMoon').textContent=`${Math.round(r.moon.fraction*100)}%`;
+  $('sMoonL').textContent=`${r.moon.name.toLowerCase()}${r.moon.up?', visibile':', non sorta'}`;
+  // barra della giornata
+  const prof=GR.dayProfile(date,lat,lon),segs=[];
+  for(const s of prof.slice(0,-1)){const id=GR.phaseOf(s.alt).id;const last=segs[segs.length-1];if(last&&last.id===id)last.n++;else segs.push({id,n:1})}
+  const tot=prof.length-1,nowM=date.getHours()*60+date.getMinutes();
+  $('bar').innerHTML=segs.map(s=>`<i style="width:${s.n/tot*100}%;background:${COL[s.id]}"></i>`).join('')+`<b class="mark" style="left:calc(${nowM/1440*100}% - 1px)"></b>`;
+  const T=r.times,h=x=>x?GR.hhmm(x):'—';
+  const tk=[['Alba',h(T[-0.833]&&T[-0.833].rise)],['Ora d’oro',`${h(T[6]&&T[6].set)}–${h(T[-4]&&T[-4].set)}`],['Ora blu',`${h(T[-4]&&T[-4].set)}–${h(T[-8]&&T[-8].set)}`],['Notte dalle',h(T[-12]&&T[-12].set)]].map(([k,v])=>`<span><b>${k}</b> ${v}</span>`);
+  $('ticks').innerHTML=tk.join('');
+  // ricette
+  $('recSub').textContent=`${r.recipes.length} modi di usare questa luce${state.supporto==='treppiede'?', con il treppiede':''}. Il riquadro GRKit propone film look, grana, glow e formato; i badge U1–U3 indicano i profili salvati sulla tua GR IV.`;
+  const cc=[COL.oro,COL.giorno,'#e8452c','#b9a7ff'];
+  $('cards').innerHTML=r.recipes.map((x,i)=>{
+    const key=['Modalità','Diaframma','Tempo','ISO'];
+    return `<article class="card" style="--c:${cc[i%4]}"><h3>${esc(x.titolo)}${x.uslot?`<span class="badge">come il tuo ${esc(x.uslot)}</span>`:''}</h3>
+    <p class="idea">${esc(x.idea)}</p>
+    <dl class="params">${x.params.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="${key.includes(k)?'key':''}">${esc(v)}</dd>`).join('')}</dl>
+    ${x.grkit&&x.grkit.length?`<div class="gk"><h4>GRKit 1.8 (sostituisce l’Image Control)</h4><dl class="params">${x.grkit.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`:''}
+    ${x.consigli.length?`<ul>${x.consigli.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}
+    <button class="btn" type="button" data-i="${i}">Copia parametri</button></article>`}).join('');
+  $('cards').querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+    const x=r.recipes[+b.dataset.i];const txt=x.titolo+'\n'+x.params.map(([k,v])=>`${k}: ${v}`).join('\n')+(x.grkit&&x.grkit.length?'\nGRKit\n'+x.grkit.map(([k,v])=>`${k}: ${v}`).join('\n'):'');
+    try{await navigator.clipboard.writeText(txt);b.textContent='Copiato'}catch(e){b.textContent='Copia non disponibile'}
+    setTimeout(()=>b.textContent='Copia parametri',1800)});
+  $('tips').innerHTML=r.tips.map(t=>`<li>${esc(t)}</li>`).join('');
+  drawPlan();
+}
+/* ---------- mappa, bussola e allineamenti ---------- */
+let cur=null,shootOverride=null,target=null,map=null,layer=null,tileFail=false,lastCenter='';
+chips('tapmode','tapmode',[['soggetto','Soggetto'],['ripresa','Punto di ripresa']]);setRadio('tapmode','soggetto');
+const LC={alba:'#f7a843',tramonto:'#e8452c',sole:'#f7e463',lunaS:'#c9d2ff',lunaT:'#8f9bd6',luna:'#ffffff',gc:'#b9a7ff',sog:'#4fc1c6'};
+const fmtDist=m=>m<1000?`${Math.round(m)} m`:`${(m/1000).toFixed(1).replace('.',',')} km`;
+function initMap(){
+  if(map||!window.L)return;
+  map=L.map('map',{zoomControl:true,attributionControl:true}).setView([cur.lat,cur.lon],13);
+  const tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+  let errs=0;
+  tl.on('tileerror',()=>{if(++errs>3&&!tileFail){tileFail=true;$('mapNote').textContent='Qui le immagini della mappa non si caricano: la mappa completa funziona sul sito pubblicato (GitHub Pages). Puoi comunque toccare l’area per scegliere il soggetto e usare la bussola.'}});
+  layer=L.layerGroup().addTo(map);
+  map.on('click',e=>{
+    if(val('tapmode')==='ripresa')shootOverride=[e.latlng.lat,e.latlng.lng];else target=[e.latlng.lat,e.latlng.lng];
+    drawPlan(true);
+  });
+}
+function drawPlan(fromTap){
+  if(!cur)return;
+  if(!window.L)$('mapNote').textContent='Mappa non disponibile (libreria non caricata): usa la bussola.';
+  initMap();
+  const place=cur.lat.toFixed(4)+','+cur.lon.toFixed(4);
+  if(place!==lastCenter){lastCenter=place;shootOverride=null;if(map&&!fromTap)map.setView([cur.lat,cur.lon],map.getZoom())}
+  const P=shootOverride||[cur.lat,cur.lon],d=cur.date;
+  const T=GR.sunTimes(d,P[0],P[1],[-0.833]),sr=T[-0.833];
+  const mt=GR.moonTimes(d,P[0],P[1]),sp=GR.sunPosition(d,P[0],P[1]),mi=GR.moonInfo(d,P[0],P[1]),gc=GR.galacticCenter(d,P[0],P[1]);
+  const L1=[];
+  if(sr){L1.push({k:'alba',c:LC.alba,az:GR.sunPosition(sr.rise,P[0],P[1]).az,t:`Alba ${GR.hhmm(sr.rise)}`});L1.push({k:'tramonto',c:LC.tramonto,az:GR.sunPosition(sr.set,P[0],P[1]).az,t:`Tramonto ${GR.hhmm(sr.set)}`})}
+  if(sp.alt>-1)L1.push({k:'sole',c:LC.sole,az:sp.az,t:`Sole adesso, ${Math.round(sp.alt)}° di altezza`});
+  if(mt.rise)L1.push({k:'lunaS',c:LC.lunaS,az:mt.riseAz,t:`Luna sorge ${GR.hhmm(mt.rise)}`});
+  if(mt.set)L1.push({k:'lunaT',c:LC.lunaT,az:mt.setAz,t:`Luna tramonta ${GR.hhmm(mt.set)}`});
+  if(mi.alt>0)L1.push({k:'luna',c:LC.luna,az:mi.az,t:`Luna adesso, ${Math.round(mi.alt)}°, ${Math.round(mi.fraction*100)}%`});
+  const gcVis=gc.alt>0&&sp.alt<-12;
+  if(gcVis)L1.push({k:'gc',c:LC.gc,az:gc.az,t:`Centro della Via Lattea, ${Math.round(gc.alt)}°`});
+  let tb=null;
+  if(target){tb=GR.bearing(P[0],P[1],target[0],target[1]);L1.push({k:'sog',c:LC.sog,az:tb,t:`Soggetto, ${fmtDist(GR.distance(P[0],P[1],target[0],target[1]))}`})}
+  $('dirs').innerHTML=L1.map(x=>`<li><i style="background:${x.c}"></i><span>${esc(x.t)}</span><b>${Math.round(x.az)}° ${GR.dirName(x.az)}</b></li>`).join('')+
+    (gcVis?'':`<li><i style="background:${LC.gc};opacity:.4"></i><span>Centro della Via Lattea non visibile a quest’ora</span><b></b></li>`);
+  drawCompass(L1);
+  if(map){
+    layer.clearLayers();
+    L.circleMarker(P,{radius:7,color:'#fff',weight:2,fillColor:'#0b1433',fillOpacity:1}).addTo(layer).bindTooltip('Punto di ripresa');
+    for(const x of L1){const e=GR.destination(P[0],P[1],x.az,6000);L.polyline([P,e],{color:x.c,weight:x.k==='sog'?3:4,opacity:.95,dashArray:x.k==='sog'?'6 6':null}).addTo(layer)}
+    if(target)L.circleMarker(target,{radius:7,color:LC.sog,weight:3,fillColor:LC.sog,fillOpacity:.5}).addTo(layer).bindTooltip('Soggetto');
+  }
+  if(target)drawAlign(P,tb);
+}
+function drawCompass(L1){
+  const c=150,r=118,R=a=>a*Math.PI/180;
+  let s=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#26326b" stroke-width="2"/>`;
+  for(let a=0;a<360;a+=30)s+=`<line x1="${c+Math.sin(R(a))*(r-6)}" y1="${c-Math.cos(R(a))*(r-6)}" x2="${c+Math.sin(R(a))*r}" y2="${c-Math.cos(R(a))*r}" stroke="#4a5590" stroke-width="2"/>`;
+  [['N',0],['E',90],['S',180],['O',270]].forEach(([t,a])=>{s+=`<text x="${c+Math.sin(R(a))*(r+18)}" y="${c-Math.cos(R(a))*(r+18)+5}" fill="#a9b2e0" font-size="15" font-weight="700" text-anchor="middle">${t}</text>`});
+  for(const x of L1){const xe=c+Math.sin(R(x.az))*r,ye=c-Math.cos(R(x.az))*r;s+=`<line x1="${c}" y1="${c}" x2="${xe}" y2="${ye}" stroke="${x.c}" stroke-width="${x.k==='sog'?3:4}" stroke-linecap="round" ${x.k==='sog'?'stroke-dasharray="6 6"':''}/><circle cx="${xe}" cy="${ye}" r="5" fill="${x.c}"/>`}
+  s+=`<circle cx="${c}" cy="${c}" r="6" fill="#fff"/>`;
+  $('compass').innerHTML=s;
+}
+function drawAlign(P,tb){
+  const start=new Date(cur.date);start.setHours(0,0,0,0);
+  const al=GR.findAlignments(P[0],P[1],tb,start,60).slice(0,10);
+  const head=`<h3 style="font-size:20px;font-weight:800;margin:0 0 6px">Allineamenti con il soggetto (${Math.round(tb)}° ${GR.dirName(tb)})</h3>`;
+  if(!al.length){$('align').innerHTML=head+`<p class="note">Nei prossimi 60 giorni né il sole né la luna passano in quella direzione vicino all’orizzonte. In inverno il sole sorge tra est e sud-est e tramonta tra sud-ovest e ovest: prova un soggetto in un’altra direzione o sposta il punto di ripresa.</p>`;return}
+  $('align').innerHTML=head+`<table><thead><tr><th>Quando</th><th>Astro</th><th>Altezza</th><th>Note</th></tr></thead><tbody>`+
+    al.map(a=>`<tr><td>${a.at.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})} ${GR.hhmm(a.at)}</td><td>${a.body==='sole'?'Sole':'Luna'}</td><td>${a.alt.toFixed(1).replace('.',',')}°</td><td>${a.rising?'sale':'scende'}${a.frac!=null?`, ${Math.round(a.frac*100)}% illuminata`:''}</td></tr>`).join('')+
+    `</tbody></table><p class="note">L’altezza è riferita all’orizzonte piatto: se il soggetto o le montagne dietro sono più alti, l’astro ci passa dietro un po’ più tardi (in salita) o prima (in discesa). A 28 mm la luna resta piccola: allontanati dal soggetto e prova il Crop 70 mm di GRKit.</p>`;
+}
+
+/* ---------- calcolatori ---------- */
+const AP=[2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16];
+const apOpts=AP.map(n=>`<option value="${n}">f/${String(n).replace('.',',')}</option>`).join('');
+$('cN').innerHTML=apOpts;$('sN').innerHTML=apOpts;$('cN').value='8';$('sN').value='2.8';
+const TT=[1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,0.5,1,2,4,8,15,30];
+$('ndT').innerHTML=TT.map(t=>`<option value="${t}">${GR.fmtT(t)}</option>`).join('');$('ndT').value=String(1/125);
+$('ndS').innerHTML=[2,3,6,10].map(s=>`<option value="${s}">${s} stop</option>`).join('');
+const m2=x=>x===Infinity?'∞':(x<10?x.toFixed(2):x.toFixed(1)).replace('.',',')+' m';
+function calc(){
+  const N=+$('cN').value,S=Math.max(0.1,+$('cS').value||2.5),d=GR.dof(N,S);
+  $('dofOut').textContent=`${m2(d.near)} → ${m2(d.far)}`;
+  $('hypOut').textContent=`Iperfocale a f/${String(N).replace('.',',')}: ${m2(d.H)}. Mettendo a fuoco lì, è nitido da ${m2(d.H/2)} all’infinito.`;
+  $('snapTab').innerHTML='<tr><th>Snap</th><th>Nitido da</th><th>a</th></tr>'+[1,1.5,2,2.5,5].map(s=>{const x=GR.dof(N,s);return`<tr><td>${String(s).replace('.',',')} m</td><td>${m2(x.near)}</td><td>${m2(x.far)}</td></tr>`}).join('');
+  const sn=+$('sN').value,np=GR.npf(sn);
+  const sh=[1,1.3,1.6,2,2.5,3.2,4,5,6,8,10,13,15,20,25,30].filter(x=>x<=np).pop()||1;
+  $('npfOut').textContent=`max ${String(sh).replace('.',',')}″ (${np.toFixed(1).replace('.',',')}″)`;
+  $('npfNote').textContent=`Regola NPF, precisa per i sensori moderni. La vecchia regola del 500 darebbe ${Math.round(GR.rule500())}″, ma le stelle risultano già allungate ingrandendo. Pixel di ${GR.pitch().toFixed(1).replace('.',',')} µm; campo inquadrato ${Math.round(GR.fov().h)}° × ${Math.round(GR.fov().v)}°.`;
+  $('ndOut').textContent=GR.fmtT(GR.ndTime(+$('ndT').value,+$('ndS').value));
+  const mins=Math.max(1,+$('icM').value||20),ex=Math.max(0.5,+$('icE').value||8),tr=GR.trails(mins,ex,0.5);
+  $('icOut').textContent=`${tr.frames} scatti, cielo ruotato di ${Math.round(tr.arc)}°`;
+}
+['cN','cS','sN','ndT','ndS','icM','icE'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+for(const ev of['input','change'])document.addEventListener(ev,e=>{if(e.isTrusted&&e.target.name==='meteo'){manualMeteo=true;$('wxReset').style.display=''}});
+document.addEventListener('input',e=>{if(e.isTrusted&&e.target.id==='temp')tempAuto=false});
+document.addEventListener('input',render);document.addEventListener('change',render);
+$('wxReset').onclick=()=>{manualMeteo=false;tempAuto=true;$('wxReset').style.display='none';render()};
+$('adesso').onclick=()=>{$('quando').value=localISO(new Date());render()};
+render();
+setInterval(()=>{if(Math.abs(new Date($('quando').value)-new Date())<120000){$('quando').value=localISO(new Date());render()}},60000);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
