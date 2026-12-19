@@ -262,7 +262,7 @@ select,input[type=datetime-local],input[type=number]{width:100%;min-height:44px;
 .vbar button svg{width:22px;height:22px}
 #vMic.on{background:var(--sun);color:var(--onsun);border-color:var(--sun)}
 #vStatus{font-size:13px;color:var(--mut);text-align:center;min-height:1.2em;margin-top:4px}
-body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .card.sel{outline:3px solid var(--sun);outline-offset:2px}
 </style>
 <div class="vbar" role="region" aria-label="Voce">
@@ -270,6 +270,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
     <button id="vRead" type="button" aria-label="Leggi ad alta voce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Leggi</button>
     <button id="vMic" type="button" aria-label="Dai un comando vocale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Parla</button>
   </div>
+  <form class="in" id="vForm" style="margin-top:8px"><input id="vCmd" type="text" enterkeyhint="go" autocomplete="off" placeholder="Comando: scrivi o detta col microfono della tastiera" aria-label="Comando" style="flex:1;min-height:44px;font-size:16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px"><button type="submit" style="flex:0 0 auto;min-height:44px;padding:0 16px">Vai</button></form>
   <div id="vStatus" aria-live="polite"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -1052,6 +1053,8 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 function pickVoice(){if(!synth)return;const v=synth.getVoices().filter(x=>/^it/i.test(x.lang));itVoice=v.find(x=>/enhanced|premium|alice|federica|luca/i.test(x.name))||v[0]||null}
 if(synth){pickVoice();try{synth.onvoiceschanged=pickVoice}catch(e){}}
 function vstatus(t){$('vStatus').textContent=t}
+let ttsReady=false;
+function unlockTTS(){if(ttsReady||!synth)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='it-IT';synth.speak(u);ttsReady=true}catch(e){}}
 function say(text){
   if(!synth){vstatus('Lettura ad alta voce non disponibile in questo browser.');return}
   try{synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';if(itVoice)u.voice=itVoice;u.rate=1;u.onend=()=>vstatus('');vstatus('Sto leggendo…');synth.speak(u)}catch(e){vstatus('Lettura non riuscita.')}
@@ -1120,19 +1123,25 @@ function handle(raw){
   say('Non ho capito. Di\' aiuto per sentire i comandi.');
 }
 function listen(){
-  if(!SR){vstatus('I comandi vocali non sono disponibili qui: apri l\'app in Safari dal sito https. Il pulsante Leggi funziona comunque.');return}
+  unlockTTS();
+  const standalone=!!(navigator.standalone||window.matchMedia('(display-mode: standalone)').matches);
+  if(!SR){vstatus(standalone?'Dall’icona Home iOS non dà il riconoscimento vocale: usa il campo Comando qui sotto (microfono della tastiera) oppure apri il sito in Safari.':'Comandi vocali non disponibili qui: usa il campo Comando qui sotto con il microfono della tastiera.');$('vCmd').focus();return}
   if(listening){try{rec.stop()}catch(e){}return}
   synth&&synth.cancel();
+  let heard='',done=false,timer=null;
+  const finish=()=>{if(done)return;done=true;clearTimeout(timer);try{rec.stop()}catch(e){};if(heard.trim())handle(heard.trim());else vstatus('Non ho sentito nulla. Riprova, oppure usa il campo Comando.')};
   try{
-    rec=new SR();rec.lang='it-IT';rec.interimResults=false;rec.maxAlternatives=1;rec.continuous=false;
-    rec.onstart=()=>{listening=true;$('vMic').classList.add('on');vstatus('Ti ascolto…')};
-    rec.onresult=e=>{const tr=e.results[0][0].transcript;handle(tr)};
-    rec.onerror=e=>{vstatus(e.error==='not-allowed'||e.error==='service-not-allowed'?'Microfono non consentito: Impostazioni › Safari › Microfono › Consenti.':e.error==='no-speech'?'Non ho sentito nulla, riprova.':'Comando non riuscito, riprova.')};
-    rec.onend=()=>{listening=false;$('vMic').classList.remove('on')};
+    rec=new SR();rec.lang='it-IT';rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
+    rec.onstart=()=>{listening=true;$('vMic').classList.add('on');vstatus('Ti ascolto… parla ora');timer=setTimeout(finish,7000)};
+    rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;heard=t;vstatus('… '+t);
+      clearTimeout(timer);const fin=e.results[e.results.length-1].isFinal;timer=setTimeout(finish,fin?100:1400)};
+    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){done=true;vstatus(standalone?'Microfono non disponibile dall’icona Home: usa il campo Comando o apri il sito in Safari.':'Microfono non consentito: Impostazioni › Safari › Microfono › Consenti, e attiva Siri e dettatura.')}else if(e.error==='no-speech'){}else vstatus('Errore del microfono ('+e.error+'). Usa il campo Comando.')};
+    rec.onend=()=>{listening=false;$('vMic').classList.remove('on');finish()};
     rec.start();
-  }catch(e){vstatus('Impossibile avviare il microfono qui.')}
+  }catch(e){vstatus('Impossibile avviare il microfono: usa il campo Comando.')}
 }
-$('vRead').onclick=()=>{if(synth&&synth.speaking){synth.cancel();return vstatus('')}say(summaryText()+' '+(lastR&&lastR.recipes[curIdx]?recipeText(lastR.recipes[curIdx],curIdx,lastR.recipes.length):''));highlight()};
+$('vForm').addEventListener('submit',e=>{e.preventDefault();unlockTTS();const v=$('vCmd').value.trim();if(v){handle(v);$('vCmd').value='';$('vCmd').blur()}});
+$('vRead').onclick=()=>{unlockTTS();if(synth&&synth.speaking){synth.cancel();return vstatus('')}say(summaryText()+' '+(lastR&&lastR.recipes[curIdx]?recipeText(lastR.recipes[curIdx],curIdx,lastR.recipes.length):''));highlight()};
 $('vMic').onclick=listen;
 
 for(const ev of['input','change'])document.addEventListener(ev,e=>{if(e.isTrusted&&e.target.name==='meteo'){manualMeteo=true;$('wxReset').style.display=''}});
