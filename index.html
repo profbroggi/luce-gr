@@ -1102,10 +1102,42 @@ const STY=[[/cartier|bresson/,'hcb'],[/moriyama/,'moriyama'],[/fan ?ho|fanho/,'f
 const SCN=[[/folla|mercat/,'folla'],[/vetrin|riflessi/,'vetrine'],[/dettagl|textur/,'dettagli'],[/architett/,'architettura'],[/panoram|paesagg/,'paesaggio'],[/ritratt/,'ritratto'],[/strada|persone/,'strada']];
 const MET=[[/sereno|sole/,'sereno'],[/poco nuvol/,'poco'],[/coperto|nuvoloso/,'coperto'],[/nebbia/,'nebbia'],[/pioggia|piove/,'pioggia'],[/neve|nevica/,'neve']];
 function setAndRender(fn,msg){fn();render();curIdx=0;setTimeout(()=>{say(parlato(msg)+' '+(lastR&&lastR.recipes[0]?recipeText(lastR.recipes[0],0,lastR.recipes.length):''));highlight()},50)}
+
+const PKEYS=[[/modalit|\bmodo\b/,'Modalità'],[/diaframm|apertura/,'Diaframma'],[/\btemp[oi]\b|otturator/,'Tempo'],[/\biso\b|sensibilit/,'ISO'],[/fuoco|messa a fuoco|snap/,'Messa a fuoco'],[/compensaz/,'Compensazione'],[/bilanciam|bianco|\bwb\b/,'Bil. del bianco'],[/esposimetr|misurazion/,'Esposimetro'],[/stabilizz|shake/,'Shake Reduction'],[/\bnd\b|filtro/,'Filtro ND'],[/scatto|autoscatto|drive/,'Scatto']];
+const ORD=[[/\b(prima|primo|1|uno)\b/,0],[/\b(seconda|secondo|2|due)\b/,1],[/\b(terza|terzo|3|tre)\b/,2],[/\b(quarta|quarto|4|quattro)\b/,3]];
+function readParts(t){
+  if(!lastR||!lastR.recipes.length)return false;
+  const x=lastR.recipes[curIdx],P=Object.fromEntries(x.params),out=[];
+  for(const [re,k] of PKEYS)if(re.test(t)&&P[k]!=null)out.push(`${k==='Bil. del bianco'?'Bilanciamento del bianco':k==='Modalità'?'Modalità':k}: ${k==='Modalità'?(MODI[P[k]]||P[k]):P[k]}.`);
+  const gk=val('gkmode')!=='no',L=gk?x.grkit:x.native;
+  if(/look|grkit|gr kit|image control|pellicola|film|grana|formato|crop/.test(t)&&L&&L.length)out.push((gk?'GRKit: ':'Look della fotocamera: ')+L.map(([k,v])=>`${k} ${v}`).join(', ')+'.');
+  if(/idea|descrizion|cosa fotograf|come si fa/.test(t))out.push(x.idea);
+  if(/consigl/.test(t)&&/ricetta|questa|suggeriment/.test(t))out.push('Consigli: '+x.consigli.join(' '));
+  if(!out.length)return false;
+  highlight();say(parlato(`${x.titolo}. `+out.join(' ')));return true;
+}
+function readShort(){if(!lastR)return;const x=lastR.recipes[curIdx],P=Object.fromEntries(x.params);highlight();
+  say(parlato(`${x.titolo}: ${MODI[P['Modalità']]||P['Modalità']}, ${P['Diaframma']}, ${P['Tempo']}, ISO ${P['ISO'].replace(/^.*circa\s*/,'circa ')}, compensazione ${P['Compensazione']}.`))}
+function readList(){if(!lastR)return;say(parlato('Le ricette sono: '+lastR.recipes.map((x,i)=>`${i+1}, ${x.titolo}${x.uslot?' ('+x.uslot+')':''}`).join('; ')+'. Di\' per esempio "leggi la seconda".'))}
+function readTimes(){if(!lastR)return;const T=lastR.times,h=d=>d?GR.hhmm(d):'non disponibile';
+  say(parlato(`Alba ${h(T[-0.833]&&T[-0.833].rise)}. Ora d'oro della sera dalle ${h(T[6]&&T[6].set)} alle ${h(T[-4]&&T[-4].set)}. Ora blu fino alle ${h(T[-8]&&T[-8].set)}. Tramonto ${h(T[-0.833]&&T[-0.833].set)}. Notte dalle ${h(T[-12]&&T[-12].set)}.`))}
+function readMoon(){if(!lastR)return;const m=lastR.moon;say(parlato(`${m.name}, illuminata al ${Math.round(m.fraction*100)}%, ${m.up?`visibile a ${GR.dirName(m.az)}, ${Math.round(m.alt)}° sopra l'orizzonte`:'sotto l\'orizzonte'}.`))}
+function readSun(){if(!lastR)return;const s=lastR.sun;say(parlato(s.alt>0?`Il sole è a ${s.dir}, ${Math.round(s.alt)}° sopra l'orizzonte.`:`Il sole è sotto l'orizzonte di ${Math.round(-s.alt)}°.`))}
 function handle(raw){
   const t=norm(raw);vstatus(`Ho capito: “${raw}”`);
   if(/\b(stop|basta|zitto|silenzio)\b/.test(t)){synth&&synth.cancel();return vstatus('')}
-  if(/aiuto|comandi|cosa posso/.test(t))return say('Puoi dire: leggi, prossima, precedente, luce, consigli, meteo, adesso. Oppure: stile Moriyama, nessuno stile, scena folla, treppiede, a mano, con GRKit, senza GRKit, meteo nebbia. Di\' stop per interrompere.');
+  if(/\b(leggi|dimmi|qual e|quanto|che)\b/.test(t)||/^(diaframm|tempo|iso|fuoco|compensaz|look|idea|bilanciam)/.test(t)){
+    const sl=t.match(/\bu ?(1|2|3|uno|due|tre)\b/);if(sl&&lastR){const n={uno:1,due:2,tre:3}[sl[1]]||sl[1],i=lastR.recipes.findIndex(x=>x.uslot==='U'+n);if(i<0)return say(`Nessuna ricetta corrisponde a U${n} con questa luce.`);curIdx=i;return readCurrent()}
+    if(/elenco|titoli|quali ricette|tutte le ricette/.test(t))return readList();
+    if(/orar|alba|tramonto|ora d.?oro|ora blu/.test(t))return readTimes();
+    if(/\bluna\b/.test(t))return readMoon();
+    if(/\bsole\b/.test(t)&&!/stile/.test(t))return readSun();
+    if(/breve|essenzial|principal|riassunto|in sintesi/.test(t))return readShort();
+    if(/leggi (lo )?stile|ricetta (dello )?stile/.test(t)&&lastR){const i=lastR.recipes.findIndex(x=>x.stile);if(i<0)return say('Nessuno stile scelto. Di\' per esempio stile Moriyama.');curIdx=i;return readCurrent()}
+    for(const [re,i] of ORD)if(re.test(t)&&/ricett|leggi la|leggi il|numero/.test(t)&&lastR&&i<lastR.recipes.length){curIdx=i;return readCurrent()}
+    if(readParts(t))return;
+  }
+  if(/aiuto|comandi|cosa posso/.test(t))return say('Per leggere puoi dire: leggi, leggi breve, leggi diaframma e tempo, leggi ISO, leggi il look, leggi l\'idea, leggi i consigli della ricetta, leggi la seconda, leggi U1, leggi elenco, leggi orari, leggi luna, leggi sole, luce, consigli, meteo. Per navigare: prossima, precedente. Per cambiare: stile Moriyama, nessuno stile, scena folla, treppiede, a mano, con GRKit, senza GRKit, meteo nebbia, adesso. Di\' stop per interrompere.');
   if(/prossim|avanti|successiv|next/.test(t)){if(!lastR)return;curIdx=(curIdx+1)%lastR.recipes.length;return readCurrent()}
   if(/precedent|indietro/.test(t)){if(!lastR)return;curIdx=(curIdx-1+lastR.recipes.length)%lastR.recipes.length;return readCurrent()}
   if(/nessuno stile|senza stile|togli (lo )?stile/.test(t))return setAndRender(()=>{$('stile').value=''},'Stile rimosso.');
