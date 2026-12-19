@@ -264,11 +264,23 @@ select,input[type=datetime-local],input[type=number]{width:100%;min-height:44px;
 #vStatus{font-size:13px;color:var(--mut);text-align:center;min-height:1.2em;margin-top:4px}
 body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .card.sel{outline:3px solid var(--sun);outline-offset:2px}
+.vfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1001;width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--sun);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
+.vfab svg{width:28px;height:28px}
+.vfab.speaking{animation:vpulse 1.2s ease-in-out infinite}
+@keyframes vpulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--sun) 25%,transparent)}}
+html:not(.voice-open) .vbar{display:none}
+html.voice-open .vfab{display:none}
+html:not(.voice-open) [data-say]{display:none}
+html:not(.voice-open) body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.vclose{flex:0 0 52px!important;font-size:22px!important}
+
 </style>
+<button class="vfab" id="vFab" type="button" aria-label="Apri i comandi vocali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
 <div class="vbar" role="region" aria-label="Voce">
   <div class="in">
     <button id="vRead" type="button" aria-label="Leggi ad alta voce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Leggi</button>
     <button id="vMic" type="button" aria-label="Dai un comando vocale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Parla</button>
+    <button id="vClose" class="vclose" type="button" aria-label="Chiudi i comandi vocali">✕</button>
   </div>
   <form class="in" id="vForm" style="margin-top:8px"><input id="vCmd" type="text" enterkeyhint="go" autocomplete="off" placeholder="Comando: scrivi o detta col microfono della tastiera" aria-label="Comando" style="flex:1;min-height:44px;font-size:16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px"><button type="submit" style="flex:0 0 auto;min-height:44px;padding:0 16px">Vai</button></form>
   <div id="vStatus" aria-live="polite"></div>
@@ -1175,6 +1187,14 @@ function listen(){
 $('vForm').addEventListener('submit',e=>{e.preventDefault();unlockTTS();const v=$('vCmd').value.trim();if(v){handle(v);$('vCmd').value='';$('vCmd').blur()}});
 $('vRead').onclick=()=>{unlockTTS();if(synth&&synth.speaking){synth.cancel();return vstatus('')}say(summaryText()+' '+(lastR&&lastR.recipes[curIdx]?recipeText(lastR.recipes[curIdx],curIdx,lastR.recipes.length):''));highlight()};
 $('vMic').onclick=listen;
+const vFab=$('vFab');
+function setVoice(open){document.documentElement.classList.toggle('voice-open',open);try{localStorage.setItem('voiceOpen',open?'1':'0')}catch(e){}}
+let vOpen0=false;try{vOpen0=localStorage.getItem('voiceOpen')==='1'}catch(e){}
+setVoice(vOpen0);
+vFab.onclick=()=>{unlockTTS();setVoice(true)};
+$('vClose').onclick=()=>{setVoice(false)};
+setInterval(()=>{vFab.classList.toggle('speaking',!!(synth&&synth.speaking)||listening)},400);
+
 
 for(const ev of['input','change'])document.addEventListener(ev,e=>{if(e.isTrusted&&e.target.name==='meteo'){manualMeteo=true;$('wxReset').style.display=''}});
 document.addEventListener('input',e=>{if(e.isTrusted&&e.target.id==='temp')tempAuto=false});
