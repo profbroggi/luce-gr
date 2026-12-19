@@ -104,6 +104,7 @@ select,input[type=datetime-local],input[type=number]{width:100%;min-height:44px;
     <fieldset class="field"><legend>Meteo</legend><div class="chips" id="meteo"></div>
       <div class="note" id="wxStatus"></div><button class="btn" id="wxReset" type="button" style="display:none;margin-top:8px">Usa il meteo previsto</button></fieldset>
     <fieldset class="field"><legend>Cosa fotografi</legend><div class="chips" id="scena"></div>
+      <label for="stile" style="margin-top:14px">Stile di un maestro (facoltativo)</label><select id="stile"></select>
       <legend style="margin-top:14px">Supporto</legend><div class="chips" id="supporto"></div>
       <legend style="margin-top:14px">Look</legend><div class="chips" id="gkmode"></div></fieldset>
   </div>
@@ -367,7 +368,7 @@ select,input[type=datetime-local],input[type=number]{width:100%;min-height:44px;
   const WEATHER_DAY = { sereno: 0, poco: -0.7, coperto: -2, nebbia: -1.3, pioggia: -3, neve: 0.7 };
   const WEATHER_TW = { sereno: 0, poco: -0.3, coperto: -1, nebbia: -0.7, pioggia: -1.3, neve: 0 };
   // Luminosità della scena illuminata artificialmente (strade, monumenti, panorama di luci)
-  const CITY = { strada: 4, ritratto: 4, architettura: 5, paesaggio: 2.5 };
+  const CITY = { strada: 4, ritratto: 4, architettura: 5, paesaggio: 2.5, folla: 4.3, vetrine: 4.7, dettagli: 4 };
   function estimateEV(alt, meteo, scena, moon) {
     const nat = naturalEV(alt);
     if (nat === null) {
@@ -698,9 +699,71 @@ select,input[type=datetime-local],input[type=number]{width:100%;min-height:44px;
     if (scena === 'strada') T.push('Idea originale: scegli una “scena” (un arco, una lama di luce, un portone) e aspetta che entri la persona giusta, invece di inseguire i soggetti.');
     if (scena === 'architettura') T.push('Idea originale: a 28 mm avvicinati a un dettaglio e lascia l’edificio intero sullo sfondo, oppure tieni la fotocamera perfettamente in bolla (livella elettronica) per linee verticali dritte.');
     if (scena === 'paesaggio') T.push('Idea originale: un primo piano forte (sasso, ringhiera, persona) a meno di un metro rende il panorama tridimensionale.');
+    if (scena === 'folla') T.push('Idea originale: in mezzo alla folla cerca un solo gesto o uno sguardo che si stacca da tutti gli altri; a 28 mm devi stare a un passo dalle persone.');
+    if (scena === 'vetrine') T.push('Idea originale: unisci in un solo scatto ciò che sta dietro il vetro e ciò che si riflette davanti; sposta il punto di vista di pochi centimetri finché i due mondi si incastrano.');
+    if (scena === 'dettagli') T.push('Idea originale: mani, ombre, scritte consumate, texture dei muri; la modalità Macro della GR IV mette a fuoco da pochi centimetri.');
     if (scena === 'ritratto') T.push('Idea originale: ritrai la persona dentro la luce del luogo (sotto un lampione, in una porta illuminata), non davanti a uno sfondo qualsiasi.');
     return T;
   }
+
+
+  /* ---------- stili ispirati ai maestri della street photography ---------- */
+  // Ogni stile è una ricetta originale che traduce sulla GR IV l'approccio del fotografo
+  // (composizione, luce, resa), calcolata sulla luce del momento.
+  const STYLES = {
+    hcb: { nome: 'Henri Cartier-Bresson', titolo: 'Geometria e momento decisivo',
+      idea: 'Prima trovi lo sfondo (scale, archi, linee che si incrociano), poi aspetti fermo che una figura entri esattamente nel punto giusto. Bianco e nero pulito, nessun ritaglio dopo.',
+      modo: 'Av', N: 8, tMin: 1 / 250, isoMax: 3200, fuoco: 'Snap 3 m + Full Press Snap On', comp: -0.3, ic: IC.mono,
+      gk: ['Tri-X 400', 'Weak', 'Off', '3:2'], nat: [IC.mono, 'Contrasto +1', '3:2', 'Crop 35 mm (opzionale, più vicino al suo 50 mm)'],
+      consigli: ['Componi con le linee di forza e la regola dei terzi, poi resta immobile e aspetta.', 'Muoviti in silenzio e senza fretta: le persone non devono accorgersi di te.', 'Non ritagliare: la composizione si decide al momento dello scatto.'] },
+    moriyama: { nome: 'Daido Moriyama', titolo: 'Grana, mosso e sfocato',
+      idea: 'Bianco e nero violento, grana enorme, inquadrature storte e mosse: scatti tantissimo camminando, spesso senza guardare il monitor. Ha usato a lungo compatte Ricoh GR.',
+      modo: 'Sn (Snap)', N: 5.6, tMin: 1 / 60, isoMax: 12800, fuoco: 'Snap 1,5 m + Full Press Snap On', comp: -1, ic: IC.hcbw,
+      gk: ['Tri-X 400', 'Extra Strong', 'Off', '3:2'], nat: [IC.hcbw, 'Effetto grana forte, Contrasto +2', '3:2', 'Off'],
+      consigli: ['Scatta dall’altezza del fianco, senza inquadrare: accetta l’imprevisto.', 'Insegne, vetrine, dettagli di città, animali: tutto diventa materia.', 'Il mosso e il fuori fuoco fanno parte dello stile: non scartarli subito.'] },
+    fanho: { nome: 'Fan Ho', titolo: 'Lame di luce e ombre',
+      idea: 'Cerca fasci di luce che tagliano vicoli, portici e scale, meglio con fumo o foschia. Esponi solo per la luce e aspetta che una piccola figura entri nel raggio: il resto sprofonda nel nero.',
+      modo: 'Av', N: 8, tMin: 1 / 250, isoMax: 3200, fuoco: 'Snap 5 m o Select AF sul punto illuminato', misura: 'Spot sulla zona in luce', comp: -1.7, evOff: -1.5, ic: IC.hard,
+      gk: ['Tri-X 400', 'Strong', 'Bloom', '4:3'], nat: [IC.hard, 'Contrasto +2, Chiave bassa −1', '4:3', 'Off'],
+      consigli: ['Funziona con il sole basso (mattino o ora d’oro) oppure con lampioni nella nebbia.', 'Composizioni diagonali: la luce in diagonale, la figura piccola in un terzo.', 'Lascia tanto nero: è lui a guidare lo sguardo verso la figura.'] },
+    leiter: { nome: 'Saul Leiter', titolo: 'Colori attraverso il vetro',
+      idea: 'Fotografa attraverso vetri appannati o bagnati di pioggia, tra ombrelli e riflessi: macchie di colore, strati, figure solo intuite. Gran parte dell’immagine può essere sfocata o coperta.',
+      modo: 'Av', N: 2.8, tMin: 1 / 125, isoMax: 6400, fuoco: 'Select AF sul vetro o sulla figura oltre, non su tutti e due', comp: -0.7, ic: IC.pos,
+      gk: ['Kodachrome 64', 'Weak', 'Bloom', '4:3, in verticale'], nat: [IC.pos, 'Saturazione +1, Nitidezza −1', '4:3, fotocamera in verticale', 'Off'],
+      consigli: ['Pioggia, neve e vetrine sono i giorni migliori.', 'Cerca un solo colore forte (un ombrello rosso, un cappotto) in mezzo al grigio.', 'Lascia che un primo piano scuro copra metà fotogramma.'] },
+    maier: { nome: 'Vivian Maier', titolo: 'Ritratti quadrati da vicino',
+      idea: 'Formato quadrato, fotocamera tenuta all’altezza del petto, ritratti ravvicinati di passanti che spesso guardano in macchina. E autoritratti nelle vetrine e nelle ombre.',
+      modo: 'Av', N: 8, tMin: 1 / 250, isoMax: 3200, fuoco: 'Snap 1,5 m + Full Press Snap On', comp: 0, ic: IC.mono,
+      gk: ['Tri-X 400', 'Weak', 'Off', '1:1'], nat: [IC.mono, 'Contrasto +1', '1:1', 'Off'],
+      consigli: ['Tieni la GR al petto: chi guardi vede una persona, non un obiettivo puntato.', 'Cerca il tuo riflesso o la tua ombra insieme a qualcosa della scena.', 'Bambini, anziani, mani, cappelli: dettagli umani da vicino.'] },
+    winogrand: { nome: 'Garry Winogrand', titolo: 'Grandangolo e inquadrature storte',
+      idea: 'Dentro la folla, a 28 mm, con l’orizzonte volutamente inclinato: tante persone e gesti nello stesso fotogramma, energia più che ordine.',
+      modo: 'Sn (Snap)', N: 8, tMin: 1 / 500, isoMax: 6400, fuoco: 'Snap 2 m + Full Press Snap On', comp: 0, ic: IC.mono,
+      gk: ['Tri-X 400', 'Strong', 'Off', '3:2'], nat: [IC.mono, 'Contrasto +1, Effetto grana basso', '3:2', 'Off'],
+      consigli: ['Inclina la fotocamera di 10–20°: rende dinamica la scena.', 'Mercati, manifestazioni, stazioni: dove c’è tanta gente che fa cose diverse.', 'Scatta molto: lo stile nasce dalla quantità e dalla selezione dopo.'] },
+    webb: { nome: 'Alex Webb', titolo: 'Strati di colore, luce e ombra',
+      idea: 'Luce forte e ombre profonde, colori saturi, e più soggetti su piani diversi dentro lo stesso fotogramma, ognuno nel suo spazio. È lo stile più difficile: serve pazienza.',
+      modo: 'Av', N: 8, tMin: 1 / 500, isoMax: 3200, fuoco: 'Snap 3 m + Full Press Snap On', comp: -1, ic: IC.pos,
+      gk: ['Kodachrome 64', 'Weak', 'Off', '3:2'], nat: [IC.pos, 'Saturazione +1, Contrasto +1', '3:2', 'Off'],
+      consigli: ['Funziona con il sole forte o basso: cerca muri colorati e ombre nette.', 'Riempi primo piano, piano medio e sfondo, senza sovrapposizioni.', 'Resta nello stesso posto a lungo: le scene si “compongono” da sole.'] },
+    parr: { nome: 'Martin Parr', titolo: 'Colori saturi e ironia',
+      idea: 'Colori sparati, dettagli kitsch della vita quotidiana (cibo, turisti, souvenir, spiagge), visti da molto vicino con un pizzico di ironia.',
+      modo: 'Av', N: 5.6, tMin: 1 / 250, isoMax: 3200, fuoco: 'Select AF sul dettaglio; Macro se sei sotto i 10 cm', comp: 0.3, ic: IC.vivid,
+      gk: ['Velvia 100', 'Weak', 'Off', '3:2'], nat: [IC.vivid, 'Saturazione +2, Contrasto +1', '3:2', 'Off'],
+      consigli: ['Parr usa spesso il flash anche di giorno: la GR IV non ne ha uno incorporato, serve un piccolo flash sulla slitta.', 'Avvicinati molto: mani, piatti, oggetti, scarpe.', 'Cerca situazioni comiche o contraddittorie, mai crudeli.'] },
+  };
+  function styleRecipe(id, ctx) {
+    const s = STYLES[id]; if (!s) return null;
+    const ev = ctx.ev + (s.evOff || 0), h = handheld(ev, s.N, s.tMin, s.isoMax);
+    const r = recipe({ id: 'stile-' + id, titolo: `Alla maniera di ${s.nome}`, idea: `${s.titolo}. ${s.idea}`, modo: s.modo, N: s.N, t: h.t, iso: h.iso,
+      isoLabel: `Auto, max ${s.isoMax}, tempo min ${fmtT(s.tMin)} → circa ${h.iso}`, nd: h.nd, fuoco: s.fuoco, misura: s.misura, comp: s.comp, ic: s.ic,
+      consigli: [...s.consigli, ctx.phase === 'notte' && (id === 'fanho' || id === 'webb') ? 'Di notte cerca la luce dura di un lampione o di un’insegna al posto del sole.' : '', h.note] });
+    r.stile = s.nome;
+    r.grkit = [['Film Look', s.gk[0]], ['Grain', s.gk[1] === 'Auto' ? 'Auto (segue la pellicola)' : s.gk[1]], ['Glow', s.gk[2]], ['Formato / Crop', s.gk[3]]];
+    r.native = [['Image Control', s.nat[0]], ['Regolazioni', s.nat[1]], ['Formato', s.nat[2]], ['Crop', s.nat[3]]];
+    return r;
+  }
+  const styleList = () => Object.entries(STYLES).map(([k, s]) => [k, s.nome]);
 
   function analyze(input) {
     const date = input.date || new Date(), lat = input.lat, lon = input.lon;
@@ -713,7 +776,7 @@ select,input[type=datetime-local],input[type=number]{width:100%;min-height:44px;
     return {
       sun: { alt: sun.alt, az: sun.az, dir: dirName(sun.az) }, moon, phase: ph, end, times,
       ev: Math.round(est.ev * 10) / 10, evSource: est.src,
-      recipes: buildRecipes(ctx), tips: buildTips(ctx),
+      recipes: (() => { const base = buildRecipes(ctx), s = input.stile ? styleRecipe(input.stile, ctx) : null; return s ? [s, ...base.slice(0, 3)] : base; })(), tips: buildTips(ctx),
     };
   }
 
@@ -728,7 +791,7 @@ select,input[type=datetime-local],input[type=number]{width:100%;min-height:44px;
     return out;
   }
 
-  root.GR = { analyze, dayProfile, phaseOf, sunPosition, sunTimes, moonInfo, moonTimes, galacticCenter, bearing, distance, destination, findAlignments, dirName, hyperfocal, dof, npf, rule500, fov, ndTime, trails, pitch, GR4, hhmm, fmtT, fmtEV, estimateEV };
+  root.GR = { styleList, analyze, dayProfile, phaseOf, sunPosition, sunTimes, moonInfo, moonTimes, galacticCenter, bearing, distance, destination, findAlignments, dirName, hyperfocal, dof, npf, rule500, fov, ndTime, trails, pitch, GR4, hhmm, fmtT, fmtEV, estimateEV };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -745,13 +808,14 @@ const PLACES=[
   {id:'malaga',n:'Málaga centro',lat:36.7213,lon:-4.4214},
   {id:'custom',n:'Altro luogo (coordinate)…'}];
 const METEO=[['sereno','Sereno'],['poco','Poco nuvoloso'],['coperto','Coperto'],['nebbia','Nebbia'],['pioggia','Pioggia'],['neve','Neve']];
-const SCENA=[['strada','Strada e persone'],['architettura','Architettura'],['paesaggio','Panorama'],['ritratto','Ritratto']];
+const SCENA=[['strada','Strada e persone'],['folla','Folla e mercati'],['vetrine','Vetrine e riflessi'],['dettagli','Dettagli e texture'],['architettura','Architettura'],['paesaggio','Panorama'],['ritratto','Ritratto']];
 const SUPP=[['mano','A mano libera'],['treppiede','Treppiede']];
 const COL={notte:'#060b22',crepuscolo:'#26359e',blu:'#3b4fd8',oro:'#f7a843',giorno:'#4fc1c6'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chips=(el,name,list)=>{$(el).innerHTML=list.map(([v,l])=>`<input type="radio" name="${name}" id="${name}-${v}" value="${v}"><label for="${name}-${v}">${l}</label>`).join('')};
 $('luogo').innerHTML=PLACES.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');
+$('stile').innerHTML='<option value="">Nessuno</option>'+GR.styleList().map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
 chips('meteo','meteo',METEO);chips('scena','scena',SCENA);chips('supporto','supporto',SUPP);chips('gkmode','gkmode',[['si','Con GRKit'],['no','Senza GRKit']]);
 const pad=n=>String(n).padStart(2,'0');
 const localISO=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -759,7 +823,7 @@ let saved={};try{saved=JSON.parse(localStorage.getItem('grluce')||'{}')}catch(e)
 const setRadio=(n,v)=>{const r=document.querySelector(`input[name=${n}][value="${v}"]`);if(r)r.checked=true};
 $('luogo').value=saved.luogo||('geolocation' in navigator?'gps':'sacromonte');
 $('lat').value=saved.lat||'';$('lon').value=saved.lon||'';
-setRadio('meteo',saved.meteo||'sereno');setRadio('scena',saved.scena||'strada');setRadio('supporto',saved.supporto||'mano');setRadio('gkmode',saved.gkmode||'si');
+setRadio('meteo',saved.meteo||'sereno');setRadio('scena',saved.scena||'strada');setRadio('supporto',saved.supporto||'mano');$('stile').value=saved.stile||'';setRadio('gkmode',saved.gkmode||'si');
 $('quando').value=localISO(new Date());
 const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
 
@@ -813,14 +877,14 @@ function render(){
   if(gps&&!gpsPos){askGPS();$('phase').textContent='Rilevo la posizione…';return}
   const p=PLACES.find(x=>x.id===pid);
   const lat=gps?gpsPos.lat:custom?parseFloat($('lat').value):p.lat,lon=gps?gpsPos.lon:custom?parseFloat($('lon').value):p.lon;
-  const state={luogo:pid,lat:$('lat').value,lon:$('lon').value,meteo:val('meteo'),scena:val('scena'),supporto:val('supporto'),gkmode:val('gkmode')};
+  const state={luogo:pid,lat:$('lat').value,lon:$('lon').value,meteo:val('meteo'),scena:val('scena'),supporto:val('supporto'),gkmode:val('gkmode'),stile:$('stile').value};
   try{localStorage.setItem('grluce',JSON.stringify(state))}catch(e){}
   if(!isFinite(lat)||!isFinite(lon)){$('phase').textContent='Inserisci le coordinate';return}
   const date=$('quando').value?new Date($('quando').value):new Date();
   applyWx(lat,lon,date);state.meteo=val('meteo');
   const t=$('temp').value===''?null:parseFloat($('temp').value);
   cur={lat,lon,date};
-  const r=GR.analyze({date,lat,lon,meteo:state.meteo,scena:state.scena,supporto:state.supporto,temp:t,vento:lastWind,grkit:state.gkmode!=='no'});
+  const r=GR.analyze({date,lat,lon,meteo:state.meteo,scena:state.scena,supporto:state.supporto,temp:t,vento:lastWind,grkit:state.gkmode!=='no',stile:state.stile});
   $('placeLbl').textContent=(gps?'Posizione attuale':custom?`${lat.toFixed(3)}, ${lon.toFixed(3)}`:p.n)+' · '+date.toLocaleString('it-IT',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   $('phase').textContent=r.phase.label;
   $('until').textContent=r.end?`fino alle ${GR.hhmm(r.end.at)}, poi ${r.end.next.toLowerCase()}`:'';
@@ -842,7 +906,7 @@ function render(){
   const cc=[COL.oro,COL.giorno,'#e8452c','#b9a7ff'];
   $('cards').innerHTML=r.recipes.map((x,i)=>{
     const key=['Modalità','Diaframma','Tempo','ISO'];
-    return `<article class="card" style="--c:${cc[i%4]}"><h3>${esc(x.titolo)}${x.uslot?`<span class="badge">come il tuo ${esc(x.uslot)}</span>`:''}</h3>
+    return `<article class="card" style="--c:${cc[i%4]}"><h3>${esc(x.titolo)}${x.uslot?`<span class="badge">come il tuo ${esc(x.uslot)}</span>`:''}${x.stile?'<span class="badge" style="background:var(--teal)">stile</span>':''}</h3>
     <p class="idea">${esc(x.idea)}</p>
     <dl class="params">${x.params.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="${key.includes(k)?'key':''}">${esc(v)}</dd>`).join('')}</dl>
     ${(()=>{const gk=state.gkmode!=='no',L=gk?x.grkit:x.native;if(!L||!L.length)return'';return`<div class="gk"><h4>${gk?'GRKit 1.8 (sostituisce l’Image Control)':'Look senza GRKit (solo fotocamera)'}</h4><dl class="params">${L.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`})()}
